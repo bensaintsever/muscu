@@ -54,6 +54,7 @@ export const EXERCISES = Object.fromEntries([
   E('maintien-oh', 'Maintien haltères au-dessus de la tête', 5, 20, 20, 0, 'bodyweight', { unit: 'reps', repUnit: 's', repStep: 5, note: 'Maintien seul, sans thrusters. Mêmes haltères que d\'habitude, saisis la durée tenue' }),
   E('leg-extension', 'Leg extension', 3, 10, 15, 5, 'machine', { note: 'Amplitude de 90° à 30° environ, montée contrôlée, descente en 3 s, sans verrouiller ni coup sec', start: { load: 30 } }),
   E('presse', 'Presse à cuisses', 3, 10, 12, 10, 'machine', { note: 'Pas de rebond en bas, genoux dans l\'axe' }),
+  E('squat-barre', 'Squat barre', 3, 8, 8, 2.5, 'barbell', { note: 'Barre arrière (ou la variante choisie), jusqu\'au parallèle, descente en 3 s, sans rebond. Charge totale de la barre' }),
   E('hip-thrust', 'Hip thrust barre', 3, 8, 12, 2.5, 'barbell', { start: { load: 40 } }),
   E('farmer-carry', 'Farmer carry haltères', 3, 40, 40, 2, 'dumbbell', { repUnit: 'm', repStep: 10, note: `${ONE}. Distance en mètres`, start: { load: 18 } }),
   BW('wallball-reel', 'Wall balls 6 kg (maison)', 3, 15, 30, { note: 'Cible à 3 m. Ajoute 5 reps par série chaque semaine' }),
@@ -112,6 +113,9 @@ const RAMP_RULE = {
 const LEG_RAMP = { dropExercises: ['hip-thrust'], leadBlocks: [one('jx2', 'hip-thrust', 120), one('jx3', 'sdt-roumain', 90)], sets: 3, exercises: RAMP_RULE };
 // 23/11 : step-up lesté haltères en plus, deuxième mouvement de genou (après la leg extension du 14/11), charge réduite.
 const LEG_RAMP_STEP = { ...LEG_RAMP, extraBlocks: [one('jx4', 'step-up', 90)], exercises: { ...RAMP_RULE, 'step-up': { sets: 3, repMin: 8, repMax: 12, increment: 2, raiseOnLast: true } } };
+// 07/12 : squat barre en tête à la place du step-up (feu vert du coach course le 06/12), léger puis lourd le 14/12.
+const LEG_SQUAT = (squat) => ({ ...LEG_RAMP, leadBlocks: [one('jx1', 'squat-barre', 150), ...LEG_RAMP.leadBlocks], exercises: { ...RAMP_RULE, 'squat-barre': squat } });
+const KNEE_STOP = 'Sensation au genou qui passe en moins de 5 min : on continue ; sinon arrêter l\'exercice et ne pas le retenter ce jour-là. Pas de course aujourd\'hui.';
 const RAMP_NOTE = 'Sans fentes ni thrusters. 8-12 reps (mollets 12-15), 2-3 reps en réserve, jamais à l\'échec.';
 const maison = (weekday) => session('wallball-maison', 'Wall balls maison', weekday, 90, [one('w1', 'wallball-reel')], { home: true });
 const chrono = (id, exId) => session(id, 'Wall balls, chrono', 6, 60, [one('c1', exId)], { home: true, scheduledOnly: true });
@@ -236,8 +240,8 @@ export const CYCLES = [
       // Reprise pilotée par les reps (voir RAMP_RULE). Repli : 60 % si le genou parle ou si le kiné le demande.
       // Exclusions genou : voir KNEE_GUARD.
       { index: 2, start: '2026-11-30', legs: 'normale', note: 'Jambes : charges décidées par les reps de la séance précédente' },
-      { index: 3, start: '2026-12-07', legs: 'normale', note: 'Reprise des jambes : charges décidées par les reps du 30/11' },
-      { index: 4, start: '2026-12-14', legs: 'normale', factor: 1, isChallenge: true },
+      { index: 3, start: '2026-12-07', legs: 'normale', note: 'Jambes : retour du squat barre, léger' },
+      { index: 4, start: '2026-12-14', legs: 'normale', factor: 1, isChallenge: true, note: 'Jambes : squat barre lourd' },
     ],
     overrides: {
       'traction-pronation': { sets: 4, repMin: 6, repMax: 8, note: 'Poids du corps tant que les 4 séries n\'atteignent pas 8 reps, puis lest de 2,5 kg (ceinture ou haltère entre les pieds)' },
@@ -283,8 +287,10 @@ export const CYCLES = [
       { date: '2026-11-28', sessionId: null, note: 'Wall balls en pause jusqu\'à l\'avis du kiné' },
       { date: '2026-11-30', sessionId: 'jambes', adjust: LEG_RAMP_STEP,
         note: `${RAMP_NOTE} Les reps de la séance précédente décident de la charge. Genou à surveiller, retour à 60 % s'il parle` },
-      { date: '2026-12-07', sessionId: 'jambes', adjust: LEG_RAMP_STEP,
-        note: `${RAMP_NOTE} Charge montée d'un cran si la dernière série du 30/11 a dépassé la fourchette. Si courbature de plus de 48 h après le 30/11 : garder les charges du 30/11 et prévenir le coach course` },
+      { date: '2026-12-07', sessionId: 'jambes', adjust: LEG_SQUAT({ sets: 3, repMin: 8, repMax: 8 }),
+        note: `Squat barre en tête, à la place du step-up : barre à vide pour l'échauffement, puis 3 × 8 à 50-60 % de ta charge de travail habituelle (sans référence : une charge facile, 3 reps en réserve). Séance complète ensuite, charges reprises du 14/11. ${KNEE_STOP}` },
+      { date: '2026-12-14', sessionId: 'jambes', adjust: LEG_SQUAT({ sets: 4, repMin: 3, repMax: 5 }),
+        note: `Squat lourd : 4 × 3-5, dernière série à 1-2 reps en réserve, jamais à l'échec, pas de test de max. Charge montée seulement si le genou n'a rien dit pendant 48 h après le 07/12, sinon garder celle du 07/12. ${KNEE_STOP}` },
       { date: '2026-12-19', sessionId: 'wallball-chrono-50' },
     ],
     challenge: { tests: [

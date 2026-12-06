@@ -365,7 +365,7 @@ test('26/10 : jambes sans mouvement de genou (hip thrust, soulevé de terre roum
 });
 
 test('genou : rampe jambes dès le 14/11 sans fentes ni thrusters, presse légère, hip thrust et SDT roumain en tête', () => {
-  for (const iso of ['2026-11-14', '2026-11-23', '2026-11-30', '2026-12-07']) {
+  for (const iso of ['2026-11-14', '2026-11-23', '2026-11-30']) {
     const d = day(iso);
     assert.equal(d.sessionId, 'jambes', iso);
     const p = prog(d.from);
@@ -464,4 +464,19 @@ test('phase Physique : exercices connus, séries en plus sur épaules et bras, H
   assert.equal(day('2027-01-25').sessionId, 'repetition-generale');
   assert.equal(day('2027-01-11').block.id, 'b4-moteur');
   assert.equal(day('2027-01-18').block.id, 'b5-duo');
+});
+
+test('squat barre : léger le 07/12 à la place du step-up, lourd le 14/12, séance complète autour', () => {
+  for (const [iso, sets, repMin, repMax] of [['2026-12-07', 3, 8, 8], ['2026-12-14', 4, 3, 5]]) {
+    const d = day(iso);
+    assert.equal(d.sessionId, 'jambes', iso);
+    const p = prog(d.from);
+    const { program, session } = applyAdjust(p, sess(p, 'jambes'), d.adjust);
+    assert.deepEqual(session.blocks.map((b) => b.exercises.join('+')),
+      ['squat-barre', 'hip-thrust', 'sdt-roumain', 'leg-extension', 'mollet-presse', 'leg-curl', 'pelvic-drop-lest'], iso);
+    const sq = program.exercises['squat-barre'];
+    assert.deepEqual([sq.sets, sq.repMin, sq.repMax], [sets, repMin, repMax], iso);
+    assert.equal(program.exercises['hip-thrust'].sets, 3, iso);
+    assert.match(d.note, /5 min/);
+  }
 });
