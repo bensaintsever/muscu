@@ -469,7 +469,7 @@ test('phase Physique : exercices connus, séries en plus sur épaules et bras, H
 });
 
 test('squat barre : léger le 07/12 à la place du step-up, lourd le 14/12, séance complète autour', () => {
-  for (const [iso, sets, repMin, repMax] of [['2026-12-07', 3, 8, 8], ['2026-12-14', 4, 3, 5]]) {
+  for (const [iso, sets, repMin, repMax] of [['2026-12-07', 3, 8, 8], ['2026-12-14', 3, 8, 10]]) {
     const d = day(iso);
     assert.equal(d.sessionId, 'jambes', iso);
     const p = prog(d.from);

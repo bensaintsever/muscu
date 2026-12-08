@@ -245,8 +245,10 @@ export const CYCLES = [
       { index: 2, start: '2026-11-30', legs: 'normale', note: 'Jambes : charges décidées par les reps de la séance précédente' },
       { index: 3, start: '2026-12-07', legs: 'normale', note: 'Jambes : retour du squat barre, léger',
         sessionAdjust: { jambes: LEG_SQUAT({ sets: 3, repMin: 8, repMax: 8 }) } },
-      { index: 4, start: '2026-12-14', legs: 'normale', factor: 1, isChallenge: true, note: 'Jambes : squat barre lourd',
-        sessionAdjust: { jambes: LEG_SQUAT({ sets: 4, repMin: 3, repMax: 5 }) } },
+      { index: 4, start: '2026-12-14', legs: 'normale', factor: 1, isChallenge: true, note: 'Jambes : squat lourd suspendu (genou), squat léger à charge égale',
+        // Squat lourd suspendu le 08/12 par le coach course (sensation côté intérieur du genou gauche) :
+        // retour seulement si plus rien pendant 48 h et après l'avoir signalé au kiné. Pas de hausse de charge.
+        sessionAdjust: { jambes: LEG_SQUAT({ sets: 3, repMin: 8, repMax: 10 }) } },
     ],
     overrides: {
       'traction-pronation': { sets: 4, repMin: 6, repMax: 8, note: 'Poids du corps tant que les 4 séries n\'atteignent pas 8 reps, puis lest de 2,5 kg (ceinture ou haltère entre les pieds)' },
@@ -294,8 +296,8 @@ export const CYCLES = [
         note: `${RAMP_NOTE} Les reps de la séance précédente décident de la charge. Genou à surveiller, retour à 60 % s'il parle` },
       { date: '2026-12-07', sessionId: 'jambes', adjust: LEG_SQUAT({ sets: 3, repMin: 8, repMax: 8 }),
         note: `Squat barre en tête, à la place du step-up : barre à vide pour l'échauffement, puis 3 × 8 à 50-60 % de ta charge de travail habituelle (sans référence : une charge facile, 3 reps en réserve). Séance complète ensuite, charges reprises du 14/11. ${KNEE_STOP}` },
-      { date: '2026-12-14', sessionId: 'jambes', adjust: LEG_SQUAT({ sets: 4, repMin: 3, repMax: 5 }),
-        note: `Squat lourd : 4 × 3-5, dernière série à 1-2 reps en réserve, jamais à l'échec, pas de test de max. Charge montée seulement si le genou n'a rien dit pendant 48 h après le 07/12, sinon garder celle du 07/12. ${KNEE_STOP}` },
+      { date: '2026-12-14', sessionId: 'jambes', adjust: LEG_SQUAT({ sets: 3, repMin: 8, repMax: 10 }),
+        note: `Squat lourd suspendu (sensation côté intérieur du genou gauche le 08/12). Squat seulement si plus aucune sensation depuis 48 h : 3 × 8, même charge que le 08/12, sans la monter. Sinon, passer l'exercice. Ni step-down ni pelvic drop. ${KNEE_STOP}` },
       { date: '2026-12-19', sessionId: 'wallball-chrono-50' },
     ],
     challenge: { tests: [
