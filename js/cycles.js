@@ -139,6 +139,11 @@ export function withKneeGuard(adjust = {}, iso) {
   return out;
 }
 
+// Ajustement de la semaine pour une séance : commun à toutes (adjust) puis propre à cette séance (sessionAdjust).
+export function weekAdjust(week, sessionId) {
+  return { ...clone(week?.adjust || {}), ...clone(week?.sessionAdjust?.[sessionId] || {}) };
+}
+
 // Séance prévue un jour donné : remplacement ponctuel, sinon jour par défaut des séances du bloc.
 export function dayPlan(resolved, iso, { race } = {}) {
   const block = blockAt(resolved, iso);
@@ -156,6 +161,7 @@ export function dayPlan(resolved, iso, { race } = {}) {
     const wd = weekdayOf(iso);
     const s = sessionsOf(resolved, source).find((x) => Number(x.weekday) === wd && !x.scheduledOnly);
     sessionId = s ? s.id : null;
+    if (sessionId) Object.assign(adjust, clone(week?.sessionAdjust?.[sessionId] || {}));
   }
   const guarded = withKneeGuard(adjust, iso);
   let note = entry?.note || null;

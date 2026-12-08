@@ -240,8 +240,10 @@ export const CYCLES = [
       // Reprise pilotée par les reps (voir RAMP_RULE). Repli : 60 % si le genou parle ou si le kiné le demande.
       // Exclusions genou : voir KNEE_GUARD.
       { index: 2, start: '2026-11-30', legs: 'normale', note: 'Jambes : charges décidées par les reps de la séance précédente' },
-      { index: 3, start: '2026-12-07', legs: 'normale', note: 'Jambes : retour du squat barre, léger' },
-      { index: 4, start: '2026-12-14', legs: 'normale', factor: 1, isChallenge: true, note: 'Jambes : squat barre lourd' },
+      { index: 3, start: '2026-12-07', legs: 'normale', note: 'Jambes : retour du squat barre, léger',
+        sessionAdjust: { jambes: LEG_SQUAT({ sets: 3, repMin: 8, repMax: 8 }) } },
+      { index: 4, start: '2026-12-14', legs: 'normale', factor: 1, isChallenge: true, note: 'Jambes : squat barre lourd',
+        sessionAdjust: { jambes: LEG_SQUAT({ sets: 4, repMin: 3, repMax: 5 }) } },
     ],
     overrides: {
       'traction-pronation': { sets: 4, repMin: 6, repMax: 8, note: 'Poids du corps tant que les 4 séries n\'atteignent pas 8 reps, puis lest de 2,5 kg (ceinture ou haltère entre les pieds)' },

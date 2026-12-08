@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { PROGRAM, REFERENCE_LOGS } from '../js/program.js';
 import { CYCLES, EXERCISES } from '../js/cycles-data.js';
 import {
-  resolveCycles, dayPlan, addDays, nextPlanned, testsInWeek, testsForLog, nextChallenge, nextRace, evaluateTest, hyroxClassOn, blockAt,
+  resolveCycles, dayPlan, addDays, weekAdjust, nextPlanned, testsInWeek, testsForLog, nextChallenge, nextRace, evaluateTest, hyroxClassOn, blockAt,
 } from '../js/cycles.js';
 import { buildProgram, splitEdits, applyAdjust } from '../js/layers.js';
 import { suggest } from '../js/progression.js';
@@ -479,4 +479,9 @@ test('squat barre : léger le 07/12 à la place du step-up, lourd le 14/12, séa
     assert.equal(program.exercises['hip-thrust'].sets, 3, iso);
     assert.match(d.note, /5 min/);
   }
+  // Séance jambes lancée un autre jour de la semaine, depuis la liste : squat compris, rien sur les autres séances
+  const d8 = day('2026-12-08');
+  assert.equal(weekAdjust(d8.week, 'jambes').leadBlocks[0].exercises[0], 'squat-barre');
+  assert.equal(weekAdjust(d8.week, 'pec-dos').leadBlocks, undefined);
+  assert.equal(day('2026-12-09').adjust.leadBlocks, undefined, 'Pec/Dos du mercredi');
 });

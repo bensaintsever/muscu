@@ -56,7 +56,7 @@ export async function renderHome(root, { live, ctx }) {
   const card = (e, i) => {
     const s = e.session;
     const isHero = e === hero;
-    const adj = applyAdjust(e.program, s, cy.withKneeGuard({ ...(e.planned ? e.day.adjust : e.day.week?.adjust), ...(s.adjust || {}) }, day.iso));
+    const adj = applyAdjust(e.program, s, cy.withKneeGuard({ ...(e.planned ? e.day.adjust : cy.weekAdjust(e.day.week, s.id)), ...(s.adjust || {}) }, day.iso));
     const ids = adj.session.blocks.flatMap((b) => b.exercises).filter((id) => adj.program.exercises[id]);
     const nSets = ids.reduce((a, id) => a + (adj.program.exercises[id]?.sets || 0), 0);
     const last = lastOf(s.id);
