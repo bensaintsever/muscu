@@ -276,12 +276,14 @@ test('EMOM et circuit : étapes de séance', () => {
   assert.ok(treve.every((s) => s.rest === 60));
 });
 
-test('durée estimée des séances de salle : 45 à 60 min', () => {
+test('durée estimée des séances de salle : 45 à 60 min, jambes jusqu\'à 65', () => {
   for (const id of ['b1-derniere-charge', 'b3-fondations', 'b4-moteur']) {
     const p = prog(id);
     for (const s of p.sessions.filter((x) => ['pec-dos', 'epaule-bras', 'jambes'].includes(x.id) && !x.borrowed)) {
       const m = estimateMinutes(s, p);
-      assert.ok(m >= 40 && m <= 60, `${id}/${s.id} : ${m} min`);
+      // Jambes : Benjamin a choisi une vraie séance complète (06/12), autour d'une heure.
+      const max = s.id === 'jambes' ? 65 : 60;
+      assert.ok(m >= 40 && m <= max, `${id}/${s.id} : ${m} min`);
     }
   }
 });
@@ -371,7 +373,7 @@ test('genou : rampe jambes dès le 14/11 sans fentes ni thrusters, presse légè
     const p = prog(d.from);
     const { session } = applyAdjust(p, sess(p, 'jambes'), d.adjust);
     assert.deepEqual(session.blocks.map((b) => b.exercises.join('+')),
-      ['hip-thrust', 'sdt-roumain', 'leg-extension', 'mollet-presse', 'leg-curl', 'pelvic-drop-lest', ...(iso >= '2026-11-23' ? ['step-up'] : [])], iso);
+      ['hip-thrust', 'sdt-roumain', 'leg-extension', 'mollet-presse', 'leg-curl', 'abduction-couchee+marche-laterale', ...(iso >= '2026-11-23' ? ['step-up'] : [])], iso);
   }
 });
 
@@ -473,7 +475,7 @@ test('squat barre : léger le 07/12 à la place du step-up, lourd le 14/12, séa
     const p = prog(d.from);
     const { program, session } = applyAdjust(p, sess(p, 'jambes'), d.adjust);
     assert.deepEqual(session.blocks.map((b) => b.exercises.join('+')),
-      ['squat-barre', 'hip-thrust', 'sdt-roumain', 'leg-extension', 'mollet-presse', 'leg-curl', 'pelvic-drop-lest'], iso);
+      ['squat-barre', 'hip-thrust', 'sdt-roumain', 'leg-extension', 'mollet-presse', 'leg-curl', 'abduction-couchee+marche-laterale'], iso);
     const sq = program.exercises['squat-barre'];
     assert.deepEqual([sq.sets, sq.repMin, sq.repMax], [sets, repMin, repMax], iso);
     assert.equal(program.exercises['hip-thrust'].sets, 3, iso);

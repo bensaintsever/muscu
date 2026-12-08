@@ -29,6 +29,9 @@ export const EXERCISES = Object.fromEntries([
   E('tirage-poulie-haute-1bras', 'Tirage poulie haute un bras, à genoux', 3, 10, 12, 2.5, 'cable'),
   E('ecarte-poulie', 'Écarté poulie vis-à-vis', 3, 12, 15, 2.5, 'cable'),
   BW('pompes', 'Pompes', 3, 10, 25, { note: 'Max moins 2 reps (RIR 2), gainage serré' }),
+  // Remplacent le pelvic drop, suspendu le 08/12 (genou qui plie = step-down) jusqu'à ce qu'il soit fait genou d'appui fixe.
+  BW('abduction-couchee', 'Abduction allongé sur le côté', 3, 12, 15, { note: 'Par côté. Jambe du dessus tendue, légèrement en arrière, pointe de pied vers l\'avant, bassin qui ne bascule pas' }),
+  BW('marche-laterale', 'Marche latérale élastique', 3, 12, 12, { note: 'Pas par sens. Élastique autour des chevilles ou des genoux, genoux légèrement fléchis et fixes, buste droit' }),
   E('pelvic-drop-lest', 'Pelvic drop lesté sur marche', 3, 10, 12, 1, 'dumbbell', { note: `${ONE}. Debout sur une marche, jambe d'appui presque tendue, bassin qui descend côté libre puis remonte, sans rotation`, start: { load: 6 } }),
   E('pallof-press', 'Pallof press câble', 3, 10, 12, 2.5, 'cable', { note: 'Par côté. Le buste ne tourne pas' }),
   E('face-pull', 'Face pull corde', 3, 12, 15, 2.5, 'cable'),
@@ -263,7 +266,7 @@ export const CYCLES = [
         one('j2b', 'mollet-presse', 60),
         one('j3', 'leg-curl', 60),
         one('j4', 'hip-thrust', 75),
-        one('j5', 'pelvic-drop-lest', 60),
+        ss('j5', 'abduction-couchee', 'marche-laterale', 45),
         wallball('j6', 75),
       ]),
       session('pec-dos', 'Pec / Dos', 3, 90, [
@@ -341,7 +344,7 @@ export const CYCLES = [
         one('j1', 'fentes-marchees', 120),
         one('j2', 'presse', 120),
         ss('j3', 'sdt-roumain', 'mollet-presse', 75),
-        one('j4', 'pelvic-drop-lest', 60),
+        ss('j4', 'abduction-couchee', 'marche-laterale', 45),
         { id: 'j5', type: 'emom', exercises: ['wallball-thruster'], minutes: 10, repsPerMinute: 12 },
       ]),
       session('pec-dos', 'Pec / Dos', 3, 90, [
