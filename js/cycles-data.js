@@ -233,10 +233,10 @@ export const CYCLES = [
     ],
   },
   {
-    // Phase « Physique », décidée avec Benjamin le 16/11 : sèche jusqu'à début janvier. On garde le lourd sur les
+    // Phase « Physique », décidée avec Benjamin le 16/11 : sèche jusqu'à début janvier (abandonnée le 11/12, la phase reste orientée physique). On garde le lourd sur les
     // exercices de base, séries en plus sur épaules et bras, exercices connus pour suivre les charges. Id conservé.
     id: 'b3-fondations', name: 'Physique',
-    intent: 'Sèche : garder la force, mettre en avant épaules et bras. Le genou d\'abord côté jambes.',
+    intent: 'Garder la force, mettre en avant épaules et bras. Le genou d\'abord côté jambes.',
     start: '2026-11-23', end: '2026-12-20',
     weeks: [
       { index: 1, start: '2026-11-23', legs: 'normale', note: 'Jambes : charges décidées par les reps du 14/11' },
@@ -312,7 +312,7 @@ export const CYCLES = [
       { id: 'b3-traction', date: '2026-12-16', sessionId: 'pec-dos', exerciseId: 'traction-pronation', kind: 'maxReps', target: { reps: 13 },
         label: 'Tractions pronation : 13 reps en une série, poids du corps' },
       { id: 'b3-developpe', date: '2026-12-18', sessionId: 'epaule-bras', exerciseId: 'developpe-barre', kind: 'loadForReps', target: { load: 32, reps: 7, sets: 4 },
-        label: 'Développé debout 32 kg × 7 sur 4 séries, en pleine sèche' },
+        label: 'Développé debout 32 kg × 7 sur 4 séries' },
       { id: 'b3-wallball', date: '2026-12-19', exerciseId: 'wallball-50', kind: 'time', label: 'Premier chrono : 50 wall balls 6 kg' },
     ] },
   },
