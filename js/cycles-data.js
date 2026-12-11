@@ -257,7 +257,9 @@ export const CYCLES = [
       'traction-pronation': { sets: 4, repMin: 6, repMax: 8, note: 'Poids du corps tant que les 4 séries n\'atteignent pas 8 reps, puis lest de 2,5 kg (ceinture ou haltère entre les pieds)' },
       'dc-incline-halteres': { sets: 4, repMin: 6, repMax: 10 },
       // Increment 3 : pas de 34,5 kg possible, la charge suivante de Benjamin après 32 kg est 35 kg (11/12).
-      'developpe-barre': { sets: 4, repMin: 6, repMax: 8, increment: 3 },
+      // Plafond à 10 reps : le saut de 32 à 35 kg (+9 %) coûte environ 3 reps. Monter à 35 kg après
+      // 4 × 10 à 32 kg fait retomber vers 6-7 reps, dans la fourchette. Après 4 × 8, ce serait 4-5.
+      'developpe-barre': { sets: 4, repMin: 6, repMax: 10, increment: 3 },
       'elevation-laterale-poulie': { sets: 4, repMin: 12, repMax: 20 },
       'face-pull': { sets: 3, repMin: 12, repMax: 15 },
       'barre-front-ez': { sets: 4 },
