@@ -85,6 +85,26 @@ function challengeHTML(S, exId) {
     </div>`).join('');
 }
 
+// Nombre de séries prévu, visible d'un coup d'œil : une pastille par série (faite, en cours, à faire),
+// et un rappel quand le nombre change par rapport à la dernière fois (ex. 4 séries au lieu de 3).
+function setDotsHTML(S, st, total) {
+  if (st.kind === 'emom' || total < 2 || total > 8) return '';
+  const added = S.log.extraSets?.[st.ex] || 0;
+  const dots = Array.from({ length: total }, (_, i) => {
+    const cls = i < st.set ? 'done' : i === st.set ? 'now' : '';
+    return `<span class="set-dot ${cls}${i >= total - added ? ' extra' : ''}"></span>`;
+  }).join('');
+  return `<div class="set-dots" aria-hidden="true">${dots}</div>`;
+}
+
+function setsChangeTxt(S, st, total) {
+  if (st.kind === 'emom' || st.block.type === 'circuit') return '';
+  const added = S.log.extraSets?.[st.ex] || 0;
+  if (added > 0) return ` · dont ${added} ajoutée${added > 1 ? 's' : ''}`;
+  const last = S.histories[st.ex]?.at(-1)?.sets?.length;
+  return last && last !== total ? ` · ${total} prévues aujourd'hui, ${last} la dernière fois` : '';
+}
+
 function cardHTML(S, st) {
   const ex = S.exOf(st.ex);
   const total = stepCount(S.steps, st.ex);
@@ -135,7 +155,8 @@ function cardHTML(S, st) {
     ${mediaHTML(st.ex, { size: 'hero', alt: ex.name })}
     ${tags.length ? `<div class="ex-tag">${tags.join('')}</div>` : ''}
     <h1 class="ex-name">${esc(ex.name)}</h1>
-    <div class="ex-set">${unitWord} <b>${st.set + 1}</b>/${total}</div>
+    <div class="ex-set">${unitWord} <b>${st.set + 1}</b> sur ${total}${setsChangeTxt(S, st, total)}</div>
+    ${setDotsHTML(S, st, total)}
     ${note ? `<div class="ex-note">${esc(note)}</div>` : ''}
     ${challenge}
     ${st.kind === 'emom' ? emomTargetHTML(S, st, ex) : targetHTML(S, st)}

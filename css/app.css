@@ -260,6 +260,11 @@ body.in-session .toast { bottom: calc(108px + var(--sab)); }
 .ex-name { font-size: 24px; font-weight: 750; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
 .ex-set { margin-top: 4px; font-size: 18px; color: var(--dim); font-variant-numeric: tabular-nums; }
 .ex-set b { color: var(--tx); }
+.set-dots { display: flex; gap: 6px; margin-top: 8px; }
+.set-dots .set-dot { width: 22px; height: 6px; border-radius: 3px; background: var(--line); }
+.set-dots .set-dot.done { background: var(--dim); }
+.set-dots .set-dot.now { background: var(--acc); }
+.set-dots .set-dot.extra { outline: 1px dashed var(--dim); outline-offset: 1px; }
 .ex-note { margin-top: 8px; font-size: 14px; color: var(--dim); font-style: italic; }
 
 .target {

@@ -248,12 +248,16 @@ export const CYCLES = [
       { index: 4, start: '2026-12-14', legs: 'normale', factor: 1, isChallenge: true, note: 'Jambes : squat lourd suspendu (genou), squat léger à charge égale',
         // Squat lourd suspendu le 08/12 par le coach course (sensation côté intérieur du genou gauche) :
         // retour seulement si plus rien pendant 48 h et après l'avoir signalé au kiné. Pas de hausse de charge.
-        sessionAdjust: { jambes: LEG_SQUAT({ sets: 3, repMin: 8, repMax: 10 }) } },
+        // Épaule / Bras (bilan du 11/12) : élévation latérale à 5 kg bloquée à 7-8 reps pour 12-20,
+        // retour à 3,75 kg ; face pull à 22,5 kg qui lâche en 3e série, retour à 20 kg.
+        sessionAdjust: { jambes: LEG_SQUAT({ sets: 3, repMin: 8, repMax: 10 }),
+          'epaule-bras': { loads: { 'elevation-laterale-poulie': 3.75, 'face-pull': 20 } } } },
     ],
     overrides: {
       'traction-pronation': { sets: 4, repMin: 6, repMax: 8, note: 'Poids du corps tant que les 4 séries n\'atteignent pas 8 reps, puis lest de 2,5 kg (ceinture ou haltère entre les pieds)' },
       'dc-incline-halteres': { sets: 4, repMin: 6, repMax: 10 },
-      'developpe-barre': { sets: 4, repMin: 6, repMax: 8 },
+      // Increment 3 : pas de 34,5 kg possible, la charge suivante de Benjamin après 32 kg est 35 kg (11/12).
+      'developpe-barre': { sets: 4, repMin: 6, repMax: 8, increment: 3 },
       'elevation-laterale-poulie': { sets: 4, repMin: 12, repMax: 20 },
       'face-pull': { sets: 3, repMin: 12, repMax: 15 },
       'barre-front-ez': { sets: 4 },
@@ -305,8 +309,8 @@ export const CYCLES = [
         label: 'Fentes marchées : retrouver 40 kg × 3 × 12, RIR 1 au plus bas' },
       { id: 'b3-traction', date: '2026-12-16', sessionId: 'pec-dos', exerciseId: 'traction-pronation', kind: 'maxReps', target: { reps: 13 },
         label: 'Tractions pronation : 13 reps en une série, poids du corps' },
-      { id: 'b3-developpe', date: '2026-12-18', sessionId: 'epaule-bras', exerciseId: 'developpe-barre', kind: 'loadForReps', target: { load: 32.5, reps: 6, sets: 4 },
-        label: 'Développé debout 32,5 kg × 6 sur 4 séries, en pleine sèche' },
+      { id: 'b3-developpe', date: '2026-12-18', sessionId: 'epaule-bras', exerciseId: 'developpe-barre', kind: 'loadForReps', target: { load: 32, reps: 7, sets: 4 },
+        label: 'Développé debout 32 kg × 7 sur 4 séries, en pleine sèche' },
       { id: 'b3-wallball', date: '2026-12-19', exerciseId: 'wallball-50', kind: 'time', label: 'Premier chrono : 50 wall balls 6 kg' },
     ] },
   },

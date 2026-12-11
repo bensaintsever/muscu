@@ -459,7 +459,7 @@ test('phase Physique : exercices connus, séries en plus sur épaules et bras, H
   assert.deepEqual(['elevation-laterale-poulie', 'barre-front-ez', 'curl-incline', 'face-pull'].map((id) => p.exercises[id].sets), [4, 4, 4, 3]);
   assert.deepEqual([p.exercises['developpe-barre'].repMin, p.exercises['traction-pronation'].repMax], [6, 8]);
   const t = (id) => R.flatMap((b) => b.tests).find((x) => x.id === id);
-  assert.deepEqual(t('b3-developpe').target, { load: 32.5, reps: 6, sets: 4 });
+  assert.deepEqual(t('b3-developpe').target, { load: 32, reps: 7, sets: 4 });
   assert.deepEqual(t('b3-traction').target, { reps: 13 });
   assert.equal(nextRace('2026-11-22').date, '2027-02-04');
   assert.equal(day('2027-02-04').note, 'Hyrox duo mixte');
@@ -486,4 +486,9 @@ test('squat barre : léger le 07/12 à la place du step-up, lourd le 14/12, séa
   assert.equal(weekAdjust(d8.week, 'jambes').leadBlocks[0].exercises[0], 'squat-barre');
   assert.equal(weekAdjust(d8.week, 'pec-dos').leadBlocks, undefined);
   assert.equal(day('2026-12-09').adjust.leadBlocks, undefined, 'Pec/Dos du mercredi');
+});
+
+test('bilan du 11/12 : Épaule / Bras de la semaine du 14/12 repart à 3,75 kg et 20 kg', () => {
+  const adj = weekAdjust(day('2026-12-18').week, 'epaule-bras');
+  assert.deepEqual(adj.loads, { 'elevation-laterale-poulie': 3.75, 'face-pull': 20 });
 });
