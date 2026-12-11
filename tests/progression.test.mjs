@@ -70,19 +70,19 @@ test('roundLoad, e1rm, sessionVolume', () => {
   assert.equal(sessionVolume({ sets: [{ load: 20, reps: 10 }, { load: 0, reps: 8 }] }), 200);
 });
 
-test('suggest : tirage un bras 14/14/14 → hold vers 15/15/15', () => {
+test('suggest : tirage un bras 14/14/14 → hold, 1 rep de plus sur la série la plus faible', () => {
   const r = suggest(ex('tirage-un-bras'), refHistory('tirage-un-bras'), 'legere');
   assert.equal(r.action, 'hold');
   assert.equal(r.load, 24);
-  assert.deepEqual(r.reps, [15, 15, 15]);
-  assert.equal(r.reason, 'Même charge, vise +1 rep');
+  assert.deepEqual(r.reps, [15, 14, 14]);
+  assert.equal(r.reason, 'Même charge, vise 1 rep de plus sur l\'ensemble');
 });
 
-test('suggest : chest row 12/13/14 → 13/14/15', () => {
+test('suggest : chest row 12/13/14 → 13/13/14', () => {
   const r = suggest(ex('chest-row-incline'), refHistory('chest-row-incline'), 'normale');
   assert.equal(r.action, 'hold');
   assert.equal(r.load, 22);
-  assert.deepEqual(r.reps, [13, 14, 15]);
+  assert.deepEqual(r.reps, [13, 13, 14]);
 });
 
 test('suggest : toutes les séries au plafond → increase', () => {
@@ -133,7 +133,7 @@ test('suggest : la base ignore une dernière entrée en semaine légère', () =>
   const heavy = suggest(ex('leg-curl'), hist, 'lourde');
   assert.equal(heavy.action, 'hold');
   assert.equal(heavy.load, 65);
-  assert.deepEqual(heavy.reps, [11, 12, 12]);
+  assert.deepEqual(heavy.reps, [11, 11, 11]);
 
   const medium = suggest(ex('leg-curl'), hist, 'moyenne');
   assert.equal(medium.load, 55); // 65 × 0,85 = 55,25 → 55
@@ -144,14 +144,14 @@ test('suggest : exo sans ondulation progresse aussi sur une séance de semaine l
   const hist = [...refHistory('chest-row-incline'), entry('2026-10-07', 'legere', 22, [13, 14, 15])];
   const r = suggest(ex('chest-row-incline'), hist, 'legere');
   assert.equal(r.action, 'hold');
-  assert.deepEqual(r.reps, [14, 15, 15]);
+  assert.deepEqual(r.reps, [14, 14, 15]);
 });
 
 test('suggest : séries manquantes complétées à repMin', () => {
   const hist = [entry('2026-10-01', 'normale', 30, [8, 7])];
   const r = suggest(ex('developpe-barre'), hist, 'normale');
   assert.equal(r.action, 'hold');
-  assert.deepEqual(r.reps, [9, 8, 6, 6]);
+  assert.deepEqual(r.reps, [8, 7, 7, 6]);
 });
 
 test('suggest : traction au poids du corps', () => {
@@ -164,7 +164,7 @@ test('suggest : traction au poids du corps', () => {
   const hold = suggest(ex('traction-pronation'), [entry('2026-10-07', 'normale', 0, [8, 7, 6])], 'normale');
   assert.equal(hold.action, 'hold');
   assert.equal(hold.load, 0);
-  assert.deepEqual(hold.reps, [9, 8, 7]);
+  assert.deepEqual(hold.reps, [8, 7, 7]);
 
   const inc = suggest(ex('traction-pronation'), [entry('2026-10-07', 'normale', 0, [10, 10, 11])], 'normale');
   assert.equal(inc.action, 'increase');
@@ -178,7 +178,7 @@ test('suggest : unit reps (crunch), charge toujours 0', () => {
   assert.deepEqual(first.reps, [15, 15, 15]);
   const r = suggest(ex('crunch'), [entry('2026-10-07', 'normale', 0, [20, 25, 24])], 'normale');
   assert.equal(r.load, 0);
-  assert.deepEqual(r.reps, [21, 25, 25]);
+  assert.deepEqual(r.reps, [21, 25, 24]);
   const max = suggest(ex('crunch'), [entry('2026-10-07', 'normale', 0, [25, 25, 25])], 'normale');
   assert.equal(max.load, 0);
   assert.deepEqual(max.reps, [25, 25, 25]);

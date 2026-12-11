@@ -107,6 +107,16 @@ function fill(count, value) {
   return Array.from({ length: count }, () => value);
 }
 
+// Objectif « même charge » : les reps de la dernière fois, avec 1 rep de plus sur la série la plus faible
+// (choix de Benjamin, 11/12 : +1 ou 2 reps sur l'ensemble est déjà un progrès, pas +1 partout).
+function plusOneRep(baseReps, count, repMin, repMax) {
+  const reps = Array.from({ length: count }, (_, i) => (i < baseReps.length ? Math.min(baseReps[i], repMax) : repMin));
+  let k = -1;
+  reps.forEach((r, i) => { if (r < repMax && (k < 0 || r < reps[k])) k = i; });
+  if (k >= 0) reps[k] += 1;
+  return reps;
+}
+
 // Une séance compte comme base de progression si elle a été faite à pleine charge :
 // ni facteur global réduit (reprise, rappel), ni, pour un exo qui ondule, semaine moyenne/légère ou rampe.
 export function isFullLoad(exercise, h) {
@@ -211,12 +221,9 @@ export function suggest(exercise, history, weekType, opts = {}) {
   if (repsOnly) {
     return {
       load: 0,
-      reps: Array.from({ length: count }, (_, i) => {
-        const r = repsAt(i, null);
-        return r == null ? repMin : Math.min(r + 1, repMax);
-      }),
+      reps: plusOneRep(baseReps, count, repMin, repMax),
       action: 'hold',
-      reason: allAtMax ? `Plafond atteint : ${repMax} reps partout` : 'Vise +1 rep par série',
+      reason: allAtMax ? `Plafond atteint : ${repMax} reps partout` : 'Vise 1 rep de plus sur l\'ensemble',
     };
   }
 
@@ -235,11 +242,8 @@ export function suggest(exercise, history, weekType, opts = {}) {
 
   return {
     load: baseLoad,
-    reps: Array.from({ length: count }, (_, i) => {
-      const r = repsAt(i, null);
-      return r == null ? repMin : Math.min(r + 1, repMax);
-    }),
+    reps: plusOneRep(baseReps, count, repMin, repMax),
     action: 'hold',
-    reason: bodyweight && baseLoad === 0 ? 'Poids du corps, vise +1 rep' : 'Même charge, vise +1 rep',
+    reason: bodyweight && baseLoad === 0 ? 'Poids du corps, vise 1 rep de plus sur l\'ensemble' : 'Même charge, vise 1 rep de plus sur l\'ensemble',
   };
 }
