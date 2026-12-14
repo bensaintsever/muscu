@@ -522,7 +522,9 @@ test('jambes de janvier (coach, 15/12) : squat en tête, tapis + thrusters, déf
   assert.deepEqual(j11.blocks, ['squat-barre', 'fentes-marchees', 'fentes-100m']);
   assert.equal(j11.ex['squat-barre'].sets, 3);
   const j18 = plan('2027-01-18');
-  assert.deepEqual(j18.blocks, ['squat-barre', 'course-tapis+thruster-circuit+farmer-circuit+fentes-circuit']);
+  assert.deepEqual(j18.blocks, ['squat-barre', 'course-tapis+thruster-circuit+farmer-hold+fentes-arriere-circuit']);
+  assert.equal(j18.ex['thruster-circuit'].repMin, 20);
+  assert.equal(j18.ex['farmer-hold'].repUnit, 's');
   assert.equal(j18.ex['course-tapis'].repMin, 500);
   assert.equal(day('2027-01-25').sessionId, 'repetition-generale');
   const j01 = plan('2027-02-01');

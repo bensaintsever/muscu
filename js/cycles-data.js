@@ -73,15 +73,18 @@ export const EXERCISES = Object.fromEntries([
   E('sdt-roumain', 'Soulevé de terre roumain haltères', 3, 8, 10, 2, 'dumbbell', { note: `${ONE}. Dos plat, hanches vers l'arrière`, start: { load: 20 } }),
   E('traction-neutre', 'Traction prise neutre', 3, 8, 12, 2.5, 'bodyweight', { note: 'Charge = lest éventuel (0 au poids du corps)' }),
   BW('burpees', 'Burpees sans saut en longueur', 3, 10, 10),
-  T('fentes-100m', '100 m de fentes marchées 20 kg, chrono', 150),
+  { ...T('fentes-100m', '100 m de fentes marchées 20 kg, chrono', 150), note: 'Saisis le temps en secondes. Seulement si tu as un couloir ; sinon passe l\'exercice' },
   T('wallball-100', '100 wall balls 6 kg, chrono', 360),
   // Bloc 5
   BW('course-tapis', 'Course sur tapis', 3, 400, 400, { repUnit: 'm', repStep: 100 }),
   E('thruster-circuit', 'Thrusters (circuit)', 3, 20, 20, 2, 'dumbbell', { note: 'Charge totale des deux haltères', start: { load: 20 } }),
   E('farmer-circuit', 'Farmer carry (circuit)', 3, 40, 40, 2, 'dumbbell', { repUnit: 'm', repStep: 10, note: ONE, start: { load: 24 } }),
   E('fentes-circuit', 'Fentes marchées 20 kg (circuit)', 3, 20, 20, 2, 'dumbbell', { repUnit: 'm', repStep: 5, note: 'Charge totale', start: { load: 20 } }),
-  T('rg-fentes', '1 km + 50 m de fentes marchées 20 kg', 420),
-  T('rg-farmer', '1 km + 100 m de farmer carry 2 × 24 kg', 420),
+  // Versions sur place (coach, 15/12) : pas la place en salle pour marcher entre deux passages sur le tapis.
+  E('farmer-hold', 'Farmer hold (circuit)', 4, 45, 45, 2, 'dumbbell', { repUnit: 's', repStep: 5, note: 'Debout, un haltère dans chaque main, 2 × 24 kg idéalement. Avec la paire des thrusters : tiens 60 s', start: { load: 48 } }),
+  E('fentes-arriere-circuit', 'Fentes arrière alternées (circuit)', 4, 20, 20, 2, 'dumbbell', { note: '10 par jambe, sur place, avec la paire des thrusters. Charge totale', start: { load: 20 } }),
+  { ...T('rg-fentes', '1 km + 50 m de fentes marchées 20 kg', 420), note: 'Saisis le temps en secondes. Sans place pour marcher : 60 fentes arrière alternées à 20 kg au total ; le chrono n\'est alors pas comparable à une course réelle' },
+  { ...T('rg-farmer', '1 km + 100 m de farmer carry 2 × 24 kg', 420), note: 'Saisis le temps en secondes. Sans place pour marcher : farmer hold 90 s ; le chrono n\'est alors pas comparable à une course réelle' },
   T('rg-thrusters', '1 km + 50 thrusters 2 × 10 kg', 480),
   T('rg-burpees', '1 km + 30 burpees', 420),
 ].map((e) => [e.id, e]));
@@ -443,7 +446,8 @@ export const CYCLES = [
     sessions: [
       session('jambes', 'Jambes', 1, 90, [
         one('j1', 'squat-barre', 150),
-        { id: 'j3', type: 'circuit', rounds: 4, restBetween: 0, rest: 120, exercises: ['course-tapis', 'thruster-circuit', 'farmer-circuit', 'fentes-circuit'] },
+        // 4 stations sur place, à côté du tapis (coach, 15/12) : pas la place de marcher pour le farmer et les fentes.
+        { id: 'j3', type: 'circuit', rounds: 4, restBetween: 0, rest: 120, exercises: ['course-tapis', 'thruster-circuit', 'farmer-hold', 'fentes-arriere-circuit'] },
       ]),
       session('pec-dos', 'Pec / Dos', 3, 90, [
         anchor('pd1', 'traction-pronation'),
