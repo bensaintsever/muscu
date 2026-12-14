@@ -184,7 +184,8 @@ test('tous les blocs : programmes valides, exercices connus, ancres au même id'
     for (const s of p.sessions) for (const id of exIds(s)) assert.ok(p.exercises[id], `${b.id}/${s.id} : ${id}`);
   }
   for (const id of anchors) assert.ok(!EXERCISES[id], `${id} garde sa définition d'origine`);
-  assert.ok(JSON.stringify(sess(prog('b4-moteur'), 'jambes')).includes('wallball-thruster'));
+  // Janvier (coach, 15/12) : pas de wall balls en salle, tapis enchaîné avec des thrusters
+  assert.ok(JSON.stringify(sess(prog('b4-moteur'), 'jambes')).includes('thruster-circuit'));
 });
 
 test('migration : programme déjà modifié à la main appliqué aux blocs, rien de perdu', () => {
@@ -253,8 +254,8 @@ test('ajustements : rappel à 2 séries, reprise à 90 %, affûtage sans circuit
   assert.equal(p1.exercises['traction-pronation'].sets, 4, 'pas de mutation');
   const p5 = prog('b5-duo');
   const aff = applyAdjust(p5, sess(p5, 'jambes'), { volume: 0.5, dropTypes: ['circuit'] });
-  assert.equal(aff.session.blocks.length, 2);
-  assert.equal(aff.program.exercises['fentes-marchees'].sets, 2);
+  assert.equal(aff.session.blocks.length, 1);
+  assert.equal(aff.program.exercises['squat-barre'].sets, 2);
   const p4 = prog('b4-moteur');
   const ch = applyAdjust(p4, sess(p4, 'jambes'), { extraBlocks: [{ id: 'jx', type: 'single', exercises: ['farmer-carry'] }] });
   assert.equal(ch.session.blocks.at(-1).id, 'jx');
@@ -265,11 +266,12 @@ test('ajustements : rappel à 2 séries, reprise à 90 %, affûtage sans circuit
 
 test('EMOM et circuit : étapes de séance', () => {
   const p4 = prog('b4-moteur');
-  const emom = buildSteps(sess(p4, 'jambes'), p4, { sets: [] }).filter((s) => s.kind === 'emom');
-  assert.equal(emom.length, 10);
+  const tapis = buildSteps(sess(p4, 'jambes'), p4, { sets: [] }).filter((s) => s.blockIdx === 3);
+  assert.equal(tapis.length, 6, '3 tours tapis + thrusters');
+  assert.deepEqual(tapis.slice(0, 2).map((s) => s.rest), [0, 120]);
   const p5 = prog('b5-duo');
-  const circ = buildSteps(sess(p5, 'jambes'), p5, { sets: [] }).filter((s) => s.blockIdx === 2);
-  assert.equal(circ.length, 12);
+  const circ = buildSteps(sess(p5, 'jambes'), p5, { sets: [] }).filter((s) => s.blockIdx === 1);
+  assert.equal(circ.length, 16, '4 tours de 4 stations');
   assert.deepEqual(circ.slice(0, 4).map((s) => s.rest), [0, 0, 0, 120]);
   const pt = prog('treve');
   const treve = buildSteps(sess(pt, 'treve-a'), pt, { sets: [] });
@@ -507,4 +509,24 @@ test('squat après la Trêve : 4 × 5 à 80 kg, consigne genou affichée', () =>
     assert.doesNotMatch(sq.note, /sensation|kiné/);
     assert.equal(adj.exercises['sdt-roumain'].sets, 4, iso);
   }
+});
+
+test('jambes de janvier (coach, 15/12) : squat en tête, tapis + thrusters, défi fentes, affûtage', () => {
+  const plan = (iso) => { const d = day(iso); const p = prog(d.from); const r = applyAdjust(p, sess(p, 'jambes'), weekAdjust(d.week, 'jambes'));
+    return { blocks: r.session.blocks.map((b) => b.exercises.join('+')), ex: r.program.exercises, adj: weekAdjust(d.week, 'jambes') }; };
+  const j04 = plan('2027-01-04');
+  assert.deepEqual(j04.blocks, ['squat-barre', 'fentes-marchees', 'sdt-roumain+mollet-presse', 'course-tapis+thruster-circuit']);
+  assert.deepEqual(j04.adj.loads, { 'fentes-marchees': 28, 'thruster-circuit': 20 });
+  assert.equal(j04.ex['squat-barre'].sets, 4);
+  const j11 = plan('2027-01-11');
+  assert.deepEqual(j11.blocks, ['squat-barre', 'fentes-marchees', 'fentes-100m']);
+  assert.equal(j11.ex['squat-barre'].sets, 3);
+  const j18 = plan('2027-01-18');
+  assert.deepEqual(j18.blocks, ['squat-barre', 'course-tapis+thruster-circuit+farmer-circuit+fentes-circuit']);
+  assert.equal(j18.ex['course-tapis'].repMin, 500);
+  assert.equal(day('2027-01-25').sessionId, 'repetition-generale');
+  const j01 = plan('2027-02-01');
+  assert.deepEqual(j01.blocks, ['squat-barre']);
+  assert.equal(j01.ex['squat-barre'].sets, 2);
+  assert.deepEqual(j01.adj.loads, { 'squat-barre': 70 });
 });

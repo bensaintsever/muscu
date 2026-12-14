@@ -348,14 +348,26 @@ export const CYCLES = [
   {
     id: 'b4-moteur', name: 'Moteur', relative: 'moteur',
     intent: 'Les charges les plus hautes de l\'hiver, tenues dans la fatigue.',
+    // Jambes de janvier décidées par le coach course le 15/12 : squat en tête, fentes, SDT + mollets,
+    // puis tapis enchaîné avec des thrusters (pas de wall balls en salle). Le tapis est la seule course du lundi.
+    weeks: [
+      { index: 1, legs: 'normale', note: 'Jambes : squat en tête, fentes reprises à 28 kg, circuit tapis + thrusters',
+        sessionAdjust: { jambes: { loads: { 'fentes-marchees': 28, 'thruster-circuit': 20 } } } },
+      { index: 2, legs: 'normale', note: 'Défi : fentes 36 kg, puis 100 m de fentes chronométrés',
+        sessionAdjust: { jambes: { dropTypes: ['circuit', 'superset'], extraBlocks: [one('jx', 'fentes-100m', 0)],
+          exercises: { 'squat-barre': { sets: 3, repMin: 5, repMax: 5, note: 'Charge du 04/01, sans hausse : le défi fentes suit' } } } } },
+    ],
     overrides: {
+      'squat-barre': { sets: 4, repMin: 5, repMax: 5, note: 'Avant : 5 min de tapis facile. +2,5 kg quand les 4 séries passent avec 2 reps en réserve, jamais à l\'échec' },
+      'sdt-roumain': { sets: 3, repMin: 8, repMax: 10 },
+      'mollet-presse': { sets: 3, repMin: 12, repMax: 15 },
+      'course-tapis': { sets: 3, repMin: 400, repMax: 400, note: '11 km/h (5\'27/km), puis les thrusters sans pause. Ta seule course du lundi' },
+      'thruster-circuit': { sets: 3, repMin: 15, repMax: 15 },
       'traction-pronation': { sets: 5, repMin: 3, repMax: 5 },
       'developpe-barre': { sets: 5, repMin: 3, repMax: 5 },
       'dc-incline-halteres': { sets: 4, repMin: 6, repMax: 8 },
-      'fentes-marchees': { sets: 4, repMin: 12, repMax: 16 },
-      'presse': { sets: 3, repMin: 6, repMax: 8 },
+      'fentes-marchees': { sets: 3, repMin: 12, repMax: 12 },
       'rowing-poulie-basse': { sets: 3 },
-      'mollet-presse': { sets: 3 },
       'farmer-carry': { sets: 3, repMin: 50, repMax: 50 },
       'suitcase-carry': { sets: 2, repMin: 40, repMax: 40 },
       'pompes': { sets: 3, repMin: 15, repMax: 15 },
@@ -365,10 +377,10 @@ export const CYCLES = [
     },
     sessions: [
       session('jambes', 'Jambes', 1, 90, [
-        one('j1', 'fentes-marchees', 120),
-        one('j2', 'presse', 120),
+        one('j1', 'squat-barre', 150),
+        one('j2', 'fentes-marchees', 120),
         ss('j3', 'sdt-roumain', 'mollet-presse', 75),
-        { id: 'j5', type: 'emom', exercises: ['wallball-thruster'], minutes: 10, repsPerMinute: 12 },
+        { id: 'j4', type: 'circuit', rounds: 3, restBetween: 0, rest: 120, exercises: ['course-tapis', 'thruster-circuit'] },
       ]),
       session('pec-dos', 'Pec / Dos', 3, 90, [
         anchor('pd1', 'traction-pronation'),
@@ -388,8 +400,6 @@ export const CYCLES = [
       chrono('wallball-chrono-100', 'wallball-100'),
     ],
     schedule: [
-      { week: 'last', weekday: 1, sessionId: 'jambes', note: 'Défi : fentes 36 kg, puis 100 m de fentes chronométrés',
-        adjust: { extraBlocks: [one('jx', 'fentes-100m', 0)] } },
       { week: 'last', weekday: 6, sessionId: 'wallball-chrono-100' },
     ],
     challenge: { week: 'last', tests: [
@@ -410,9 +420,14 @@ export const CYCLES = [
     weeks: [
       { index: 1, legs: 'normale' },
       { index: 2, legs: 'normale', isChallenge: true, note: 'Répétition générale lundi' },
-      { index: 3, legs: 'normale', adjust: { volume: 0.5, dropTypes: ['circuit'] }, note: 'Affûtage : volume divisé par deux' },
+      // Affûtage (coach, 15/12) : squat 2 × 5 vers 70 kg, rien d'autre de lourd, pas de circuit.
+      { index: 3, legs: 'normale', adjust: { volume: 0.5, dropTypes: ['circuit'] }, note: 'Affûtage : volume divisé par deux',
+        sessionAdjust: { jambes: { volume: 0.5, dropTypes: ['circuit'], loads: { 'squat-barre': 70 },
+          exercises: { 'squat-barre': { sets: 2, repMin: 5, repMax: 5, note: 'Affûtage : environ 70 kg, facile' } } } } },
     ],
     overrides: {
+      'squat-barre': { sets: 3, repMin: 5, repMax: 5, note: 'Avant : 5 min de tapis facile. Même charge qu\'au 11/01, sans hausse' },
+      'course-tapis': { sets: 4, repMin: 500, repMax: 500, note: '11,3 km/h (5\'20/km), puis les stations sans pause. Ta seule course du lundi' },
       'traction-pronation': { sets: 3, repMin: 4, repMax: 6 },
       'developpe-barre': { sets: 3, repMin: 4, repMax: 6 },
       'dc-incline-halteres': { sets: 3, repMin: 6, repMax: 8 },
@@ -427,9 +442,8 @@ export const CYCLES = [
     },
     sessions: [
       session('jambes', 'Jambes', 1, 90, [
-        one('j1', 'fentes-marchees', 120),
-        one('j2', 'presse', 120),
-        { id: 'j3', type: 'circuit', rounds: 3, restBetween: 0, rest: 120, exercises: ['course-tapis', 'thruster-circuit', 'farmer-circuit', 'fentes-circuit'] },
+        one('j1', 'squat-barre', 150),
+        { id: 'j3', type: 'circuit', rounds: 4, restBetween: 0, rest: 120, exercises: ['course-tapis', 'thruster-circuit', 'farmer-circuit', 'fentes-circuit'] },
       ]),
       session('pec-dos', 'Pec / Dos', 3, 90, [
         anchor('pd1', 'traction-pronation'),
