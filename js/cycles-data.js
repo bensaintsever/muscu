@@ -99,7 +99,11 @@ const session = (id, name, weekday, rest, blocks, more = {}) => ({ id, name, wee
 export const KNEE_GUARD = {
   since: '2026-10-27',
   // Kiné du 13/11 : tout peut reprendre, un nouveau mouvement de genou par semaine, à charge réduite. Date de levée par exercice.
-  release: { presse: '2026-11-14', 'leg-extension': '2026-11-14', 'step-up': '2026-11-23' },
+  // 15/12 : le coach course lève tout le reste (une seule sensation interne non douloureuse le 08/12, rien depuis).
+  // Charge modérée la première fois que chacun revient, sans ordre imposé.
+  release: { presse: '2026-11-14', 'leg-extension': '2026-11-14', 'step-up': '2026-11-23',
+    ...Object.fromEntries(['fentes-marchees', 'fentes-pdc', 'fentes-circuit', 'fentes-100m', 'rg-fentes', 'fentes-bulgares-pdc',
+      'wallball-thruster', 'thruster-circuit', 'rg-thrusters', 'wallball-reel', 'wallball-50', 'wallball-100'].map((id) => [id, '2026-12-15'])) },
   exercises: [
     'step-up', 'fentes-marchees', 'fentes-pdc', 'fentes-circuit', 'fentes-100m', 'rg-fentes', 'fentes-bulgares-pdc', 'presse', 'leg-extension',
     'wallball-thruster', 'thruster-circuit', 'rg-thrusters', 'wallball-reel', 'wallball-50', 'wallball-100',
@@ -326,12 +330,14 @@ export const CYCLES = [
       { index: 1, start: '2026-12-21', note: 'Sans salle, dates provisoires' },
       { index: 2, start: '2026-12-28', sessionsFrom: 'b3-fondations', adjust: { loadFactor: 0.9 }, note: 'Reprise : séances Fondations à 90 %, RIR 3',
         // Décision du coach course le 14/12, après 75 kg × 12 au squat le 14/12 (hors cadre, faute de référence) :
-        // 4 × 5 à 80 kg si aucune sensation au genou depuis le 14/12 ni à l'échauffement du jour (condition kiné retirée le 14/12) ;
-        // sinon 3 × 8 à 60 kg ou squat passé. Charge fixe, pas de hausse au-delà de 80 kg.
+        // 4 × 5 à 80 kg pour démarrer ; plafond et condition genou levés le 15/12 (coach) : progression normale.
         sessionAdjust: { jambes: { ...LEG_SQUAT({ sets: 4, repMin: 5, repMax: 5,
-          note: 'Seulement si aucune sensation au genou (ni gauche ni droit) depuis la séance du 14/12, ni à l\'échauffement du jour : 4 × 5 à 80 kg, 2 reps en réserve, descente en 3 s, parallèle. Pas au-delà de 80 kg, pas de série à 12 reps. Sinon : 3 × 8 à 60 kg, ou passer l\'exercice. Kiné si la sensation revient, ou en cas de gonflement, blocage, dérobement ou douleur la nuit.' },
+          note: '4 × 5 à 80 kg, 2 reps en réserve, descente en 3 s, parallèle. +2,5 à 5 kg quand les 4 séries passent avec 2 reps en réserve. Jamais à l\'échec.' },
           // 4e série de SDT roumain à la place du leg curl (machine en panne, choix de Benjamin le 14/12)
           { 'sdt-roumain': { ...RAMP_RULE['sdt-roumain'], sets: 4 } }),
+          // Fentes et wall balls levées le 15/12, mais pas la semaine du retour du squat lourd (« ne pas tout augmenter
+          // la même semaine », coach) et séance à ~75 min sinon : elles reviennent avec les séances de janvier.
+          dropExercises: ['hip-thrust', 'fentes-marchees'], dropTypes: ['interval'],
           loads: { 'squat-barre': 80 } } } },
     ],
     sessions: [

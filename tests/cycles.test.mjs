@@ -377,10 +377,10 @@ test('genou : rampe jambes dès le 14/11 sans fentes ni thrusters, presse légè
   }
 });
 
-test('genou : wall balls, thrusters et fentes en pause partout à partir du 27/10 (presse levée le 14/11, step-up le 23/11), défis compris', () => {
+test('genou : wall balls, thrusters et fentes en pause du 27/10 au 14/12 (presse levée le 14/11, step-up le 23/11, le reste le 15/12), défis compris', () => {
   const banned = ['step-up', 'fentes-marchees', 'fentes-pdc', 'fentes-circuit', 'fentes-100m', 'rg-fentes', 'fentes-bulgares-pdc',
     'presse', 'leg-extension', 'wallball-thruster', 'thruster-circuit', 'rg-thrusters', 'wallball-reel', 'wallball-50', 'wallball-100'];
-  for (let iso = '2026-10-27'; iso <= '2027-03-01'; iso = addDays(iso, 1)) {
+  for (let iso = '2026-10-27'; iso < '2026-12-15'; iso = addDays(iso, 1)) {
     const d = day(iso);
     if (!d.sessionId) continue;
     const p = prog(d.from);
@@ -394,11 +394,11 @@ test('genou : wall balls, thrusters et fentes en pause partout à partir du 27/1
     }
   }
   assert.equal(day('2026-12-05').sessionId, null, 'wall balls maison');
-  assert.equal(day('2026-12-19').sessionId, null, 'chrono 50 wall balls');
+  // Tout est levé le 15/12 (coach course) : le chrono du 19/12 et les défis à venir reviennent
+  assert.equal(day('2026-12-19').sessionId, 'wallball-chrono-50', 'chrono 50 wall balls');
   const ids = R.flatMap((b) => b.tests).map((t) => t.id);
-  for (const id of ['b3-fentes', 'b3-wallball', 'b4-fentes', 'b4-fentes-100', 'b4-wallball', 'b5-repetition', 'b5-wallball']) {
-    assert.ok(!ids.includes(id), id);
-  }
+  assert.ok(!ids.includes('b3-fentes'), 'b3-fentes (14/12, avant la levée)');
+  for (const id of ['b3-wallball', 'b4-fentes', 'b4-wallball']) assert.ok(ids.includes(id), id);
   assert.ok(ids.includes('b1-traction') && ids.includes('b3-developpe'));
   // Avant le 27/10 rien ne change
   assert.ok(!day('2026-10-26').adjust.dropExercises.includes('presse'));
@@ -500,9 +500,11 @@ test('squat après la Trêve : 4 × 5 à 80 kg, consigne genou affichée', () =>
     const adj = weekAdjust(day(iso).week, 'jambes');
     assert.equal(adj.leadBlocks[0].exercises[0], 'squat-barre', iso);
     assert.deepEqual(adj.loads, { 'squat-barre': 80 }, iso);
+    assert.ok(adj.dropExercises.includes('fentes-marchees') && adj.dropTypes.includes('interval'), iso);
     const sq = adj.exercises['squat-barre'];
     assert.deepEqual([sq.sets, sq.repMin, sq.repMax], [4, 5, 5], iso);
-    assert.match(sq.note, /depuis la séance du 14\/12/);
+    assert.match(sq.note, /2 reps en réserve/);
+    assert.doesNotMatch(sq.note, /sensation|kiné/);
     assert.equal(adj.exercises['sdt-roumain'].sets, 4, iso);
   }
 });
