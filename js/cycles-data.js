@@ -322,7 +322,13 @@ export const CYCLES = [
     start: '2026-12-21', end: '2027-01-03',
     weeks: [
       { index: 1, start: '2026-12-21', note: 'Sans salle, dates provisoires' },
-      { index: 2, start: '2026-12-28', sessionsFrom: 'b3-fondations', adjust: { loadFactor: 0.9 }, note: 'Reprise : séances Fondations à 90 %, RIR 3' },
+      { index: 2, start: '2026-12-28', sessionsFrom: 'b3-fondations', adjust: { loadFactor: 0.9 }, note: 'Reprise : séances Fondations à 90 %, RIR 3',
+        // Décision du coach course le 14/12, après 75 kg × 12 au squat le 14/12 (hors cadre, faute de référence) :
+        // 4 × 5 à 80 kg si aucune sensation au genou pendant et 48 h après le 14/12 et sensation du 08/12 signalée au kiné ;
+        // sinon 3 × 8 à 60 kg ou squat passé. Charge fixe, pas de hausse au-delà de 80 kg.
+        sessionAdjust: { jambes: { ...LEG_SQUAT({ sets: 4, repMin: 5, repMax: 5,
+          note: 'Seulement si aucune sensation au genou (ni gauche ni droit) pendant et dans les 48 h après le 14/12, et sensation du 08/12 signalée au kiné : 4 × 5 à 80 kg, 2 reps en réserve, descente en 3 s, parallèle. Pas au-delà de 80 kg, pas de série à 12 reps. Sinon : 3 × 8 à 60 kg, ou passer l\'exercice.' }),
+          loads: { 'squat-barre': 80 } } } },
     ],
     sessions: [
       session('treve-a', 'Trêve A (sans salle)', 3, 60, [...atlasA, one('t2', 'fentes-bulgares-pdc', 60)], { home: true }),

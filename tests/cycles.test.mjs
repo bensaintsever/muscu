@@ -492,3 +492,14 @@ test('bilan du 11/12 : Épaule / Bras de la semaine du 14/12 repart à 3,75 kg e
   const adj = weekAdjust(day('2026-12-18').week, 'epaule-bras');
   assert.deepEqual(adj.loads, { 'elevation-laterale-poulie': 3.75, 'face-pull': 20 });
 });
+
+test('squat après la Trêve : 4 × 5 à 80 kg, consigne genou affichée', () => {
+  for (const iso of ['2026-12-28', '2026-12-30']) {
+    const adj = weekAdjust(day(iso).week, 'jambes');
+    assert.equal(adj.leadBlocks[0].exercises[0], 'squat-barre', iso);
+    assert.deepEqual(adj.loads, { 'squat-barre': 80 }, iso);
+    const sq = adj.exercises['squat-barre'];
+    assert.deepEqual([sq.sets, sq.repMin, sq.repMax], [4, 5, 5], iso);
+    assert.match(sq.note, /48 h/);
+  }
+});
