@@ -1,0 +1,37 @@
+{
+ "app": "https://bensaintsever.github.io/muscu/",
+ "race": {
+  "name": "Hyrox",
+  "date": "2027-02-04"
+ },
+ "challenges": [
+  {
+   "date": "2026-10-09",
+   "label": "Développé : battre 30 kg × 8/7/5/5, viser 8/7/7/6"
+  },
+  {
+   "date": "2026-10-28",
+   "label": "Tractions pronation : 11 reps en une série, poids du corps"
+  },
+  {
+   "date": "2026-10-30",
+   "label": "Développé debout 32,5 kg × 6 sur 4 séries"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Tractions pronation : 13 reps en une série, poids du corps"
+  },
+  {
+   "date": "2026-12-18",
+   "label": "Développé debout 32 kg × 7 sur 4 séries"
+  },
+  {
+   "date": "2027-01-13",
+   "label": "Tractions pronation : 14 reps en une série, poids du corps"
+  },
+  {
+   "date": "2027-01-15",
+   "label": "Développé debout 37,5 kg × 3"
+  }
+ ]
+}
