@@ -446,8 +446,9 @@ export const CYCLES = [
     sessions: [
       session('jambes', 'Jambes', 1, 90, [
         one('j1', 'squat-barre', 150),
-        // 4 stations sur place, à côté du tapis (coach, 15/12) : pas la place de marcher pour le farmer et les fentes.
-        { id: 'j3', type: 'circuit', rounds: 4, restBetween: 0, rest: 120, exercises: ['course-tapis', 'thruster-circuit', 'farmer-hold', 'fentes-arriere-circuit'] },
+        // Tapis + thrusters seulement : choix de Benjamin le 15/12 (pas la place pour marcher en salle ; le coach
+        // proposait 4 stations sur place avec farmer hold et fentes arrière, gardées dans le catalogue).
+        { id: 'j3', type: 'circuit', rounds: 4, restBetween: 0, rest: 120, exercises: ['course-tapis', 'thruster-circuit'] },
       ]),
       session('pec-dos', 'Pec / Dos', 3, 90, [
         anchor('pd1', 'traction-pronation'),

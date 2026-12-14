@@ -271,8 +271,8 @@ test('EMOM et circuit : étapes de séance', () => {
   assert.deepEqual(tapis.slice(0, 2).map((s) => s.rest), [0, 120]);
   const p5 = prog('b5-duo');
   const circ = buildSteps(sess(p5, 'jambes'), p5, { sets: [] }).filter((s) => s.blockIdx === 1);
-  assert.equal(circ.length, 16, '4 tours de 4 stations');
-  assert.deepEqual(circ.slice(0, 4).map((s) => s.rest), [0, 0, 0, 120]);
+  assert.equal(circ.length, 8, '4 tours tapis + thrusters');
+  assert.deepEqual(circ.slice(0, 2).map((s) => s.rest), [0, 120]);
   const pt = prog('treve');
   const treve = buildSteps(sess(pt, 'treve-a'), pt, { sets: [] });
   assert.ok(treve.every((s) => s.rest === 60));
@@ -522,9 +522,8 @@ test('jambes de janvier (coach, 15/12) : squat en tête, tapis + thrusters, déf
   assert.deepEqual(j11.blocks, ['squat-barre', 'fentes-marchees', 'fentes-100m']);
   assert.equal(j11.ex['squat-barre'].sets, 3);
   const j18 = plan('2027-01-18');
-  assert.deepEqual(j18.blocks, ['squat-barre', 'course-tapis+thruster-circuit+farmer-hold+fentes-arriere-circuit']);
+  assert.deepEqual(j18.blocks, ['squat-barre', 'course-tapis+thruster-circuit']);
   assert.equal(j18.ex['thruster-circuit'].repMin, 20);
-  assert.equal(j18.ex['farmer-hold'].repUnit, 's');
   assert.equal(j18.ex['course-tapis'].repMin, 500);
   assert.equal(day('2027-01-25').sessionId, 'repetition-generale');
   const j01 = plan('2027-02-01');
