@@ -373,7 +373,7 @@ test('genou : rampe jambes dès le 14/11 sans fentes ni thrusters, presse légè
     const p = prog(d.from);
     const { session } = applyAdjust(p, sess(p, 'jambes'), d.adjust);
     assert.deepEqual(session.blocks.map((b) => b.exercises.join('+')),
-      ['hip-thrust', 'sdt-roumain', 'leg-extension', 'mollet-presse', 'leg-curl-swissball', ...(iso >= '2026-11-23' ? ['step-up'] : [])], iso);
+      ['hip-thrust', 'sdt-roumain', 'leg-extension', 'mollet-presse', ...(iso >= '2026-11-23' ? ['step-up'] : [])], iso);
   }
 });
 
@@ -477,7 +477,7 @@ test('squat barre : léger le 07/12 à la place du step-up, lourd le 14/12, séa
     const p = prog(d.from);
     const { program, session } = applyAdjust(p, sess(p, 'jambes'), d.adjust);
     assert.deepEqual(session.blocks.map((b) => b.exercises.join('+')),
-      ['squat-barre', 'hip-thrust', 'sdt-roumain', 'leg-extension', 'mollet-presse', 'leg-curl-swissball'], iso);
+      ['squat-barre', 'hip-thrust', 'sdt-roumain', 'leg-extension', 'mollet-presse'], iso);
     const sq = program.exercises['squat-barre'];
     assert.deepEqual([sq.sets, sq.repMin, sq.repMax], [sets, repMin, repMax], iso);
     assert.equal(program.exercises['hip-thrust'].sets, 3, iso);
@@ -503,5 +503,6 @@ test('squat après la Trêve : 4 × 5 à 80 kg, consigne genou affichée', () =>
     const sq = adj.exercises['squat-barre'];
     assert.deepEqual([sq.sets, sq.repMin, sq.repMax], [4, 5, 5], iso);
     assert.match(sq.note, /depuis la séance du 14\/12/);
+    assert.equal(adj.exercises['sdt-roumain'].sets, 4, iso);
   }
 });

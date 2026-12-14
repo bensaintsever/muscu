@@ -118,7 +118,7 @@ const LEG_RAMP = { dropExercises: ['hip-thrust'], leadBlocks: [one('jx2', 'hip-t
 // 23/11 : step-up lesté haltères en plus, deuxième mouvement de genou (après la leg extension du 14/11), charge réduite.
 const LEG_RAMP_STEP = { ...LEG_RAMP, extraBlocks: [one('jx4', 'step-up', 90)], exercises: { ...RAMP_RULE, 'step-up': { sets: 3, repMin: 8, repMax: 12, increment: 2, raiseOnLast: true } } };
 // 07/12 : squat barre en tête à la place du step-up (feu vert du coach course le 06/12), léger puis lourd le 14/12.
-const LEG_SQUAT = (squat) => ({ ...LEG_RAMP, leadBlocks: [one('jx1', 'squat-barre', 150), ...LEG_RAMP.leadBlocks], exercises: { ...RAMP_RULE, 'squat-barre': squat } });
+const LEG_SQUAT = (squat, extra = {}) => ({ ...LEG_RAMP, leadBlocks: [one('jx1', 'squat-barre', 150), ...LEG_RAMP.leadBlocks], exercises: { ...RAMP_RULE, 'squat-barre': squat, ...extra } });
 const KNEE_STOP = 'Sensation au genou qui passe en moins de 5 min : on continue ; sinon arrêter l\'exercice et ne pas le retenter ce jour-là. Pas de course aujourd\'hui.';
 const RAMP_NOTE = 'Sans fentes ni thrusters. 8-12 reps (mollets 12-15), 2-3 reps en réserve, jamais à l\'échec.';
 const maison = (weekday) => session('wallball-maison', 'Wall balls maison', weekday, 90, [one('w1', 'wallball-reel')], { home: true });
@@ -273,8 +273,8 @@ export const CYCLES = [
         one('j1', 'fentes-marchees', 120),
         one('j2', 'leg-extension', 90),
         one('j2b', 'mollet-presse', 60),
-        // Leg curl machine en panne (décision du coach, 14/12) : swiss ball ; la machine reprend sa place si Benjamin la retrouve.
-        one('j3', 'leg-curl-swissball', 60),
+        // Leg curl machine en panne (coach, 14/12) : Benjamin choisit l'option du coach, une 4e série de SDT roumain
+        // (réglée dans l'ajustement de semaine). Le leg curl reprend sa place s'il retrouve une machine.
         one('j4', 'hip-thrust', 75),
         // Abduction et marche latérale : faites à la maison, 2 fois par semaine hors jambes (coach, 14/12).
         wallball('j6', 75),
@@ -329,7 +329,9 @@ export const CYCLES = [
         // 4 × 5 à 80 kg si aucune sensation au genou depuis le 14/12 ni à l'échauffement du jour (condition kiné retirée le 14/12) ;
         // sinon 3 × 8 à 60 kg ou squat passé. Charge fixe, pas de hausse au-delà de 80 kg.
         sessionAdjust: { jambes: { ...LEG_SQUAT({ sets: 4, repMin: 5, repMax: 5,
-          note: 'Seulement si aucune sensation au genou (ni gauche ni droit) depuis la séance du 14/12, ni à l\'échauffement du jour : 4 × 5 à 80 kg, 2 reps en réserve, descente en 3 s, parallèle. Pas au-delà de 80 kg, pas de série à 12 reps. Sinon : 3 × 8 à 60 kg, ou passer l\'exercice. Kiné si la sensation revient, ou en cas de gonflement, blocage, dérobement ou douleur la nuit.' }),
+          note: 'Seulement si aucune sensation au genou (ni gauche ni droit) depuis la séance du 14/12, ni à l\'échauffement du jour : 4 × 5 à 80 kg, 2 reps en réserve, descente en 3 s, parallèle. Pas au-delà de 80 kg, pas de série à 12 reps. Sinon : 3 × 8 à 60 kg, ou passer l\'exercice. Kiné si la sensation revient, ou en cas de gonflement, blocage, dérobement ou douleur la nuit.' },
+          // 4e série de SDT roumain à la place du leg curl (machine en panne, choix de Benjamin le 14/12)
+          { 'sdt-roumain': { ...RAMP_RULE['sdt-roumain'], sets: 4 } }),
           loads: { 'squat-barre': 80 } } } },
     ],
     sessions: [
