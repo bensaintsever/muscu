@@ -8,7 +8,8 @@ export function widgetData() {
   const challenges = allTests(resolveCycles())
     .filter((t) => t.kind !== 'event' && t.label && t.date)
     .sort((a, b) => (a.date < b.date ? -1 : 1))
-    .map((t) => ({ date: t.date, label: t.label }));
+    // Libellés raccourcis pour la place d'un widget (le détail reste dans l'app)
+    .map((t) => ({ date: t.date, label: t.label.replace(' en une série', " d'affilée").replace(', poids du corps', '').replace(', en pleine sèche', '') }));
   return { app: 'https://bensaintsever.github.io/muscu/', race: { name: 'Hyrox', date: CYCLES_DEFAULTS.hyroxDate }, challenges };
 }
 
