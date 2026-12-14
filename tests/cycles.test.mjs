@@ -373,7 +373,7 @@ test('genou : rampe jambes dès le 14/11 sans fentes ni thrusters, presse légè
     const p = prog(d.from);
     const { session } = applyAdjust(p, sess(p, 'jambes'), d.adjust);
     assert.deepEqual(session.blocks.map((b) => b.exercises.join('+')),
-      ['hip-thrust', 'sdt-roumain', 'leg-extension', 'mollet-presse', 'leg-curl', 'abduction-couchee+marche-laterale', ...(iso >= '2026-11-23' ? ['step-up'] : [])], iso);
+      ['hip-thrust', 'sdt-roumain', 'leg-extension', 'mollet-presse', 'leg-curl-swissball', ...(iso >= '2026-11-23' ? ['step-up'] : [])], iso);
   }
 });
 
@@ -412,7 +412,8 @@ test('reprise jambes : charges de départ le 14/11, puis les reps décident le 2
   const adjusted = (d) => { const p = prog(d.from); return applyAdjust(p, sess(p, 'jambes'), d.adjust).program; };
   const p30 = adjusted(d30);
   const p07 = adjusted(d07);
-  for (const id of ['hip-thrust', 'sdt-roumain', 'leg-curl', 'mollet-presse']) assert.equal(p30.exercises[id].sets, 3, id);
+  // leg curl machine retiré de la séance le 14/12 (en panne) : plus concerné par les séries de la séance
+  for (const id of ['hip-thrust', 'sdt-roumain', 'mollet-presse']) assert.equal(p30.exercises[id].sets, 3, id);
   assert.deepEqual([p30.exercises['mollet-presse'].repMin, p30.exercises['mollet-presse'].repMax], [12, 15]);
   assert.equal(p30.exercises['sdt-roumain'].repMax, 12);
 
@@ -427,19 +428,20 @@ test('reprise jambes : charges de départ le 14/11, puis les reps décident le 2
 
   // 23/11 : la dernière série du 14/11 décide, série par série identique sinon
   const after = (load, reps) => [full, { date: '2026-11-14', weekType: 'normale', sets: reps.map((r) => ({ load, reps: r })) }];
-  const curl = p07.exercises['leg-curl'];
-  assert.equal(suggest(curl, after(55, [10, 11, 13]), 'normale').load, 60);
-  assert.equal(plannedInput({ exId: 'leg-curl', ex: curl, setIdx: 0, history: after(55, [10, 11, 13]), weekType: 'normale' }).load, 60);
-  assert.equal(suggest(curl, after(55, [12, 12, 12]), 'normale').load, 55, 'dépasser, pas atteindre');
-  assert.deepEqual(plannedInput({ exId: 'leg-curl', ex: curl, setIdx: 1, history: after(55, [10, 11, 12]), weekType: 'normale' }), { load: 55, reps: 11 });
+  // (leg curl machine retiré de la séance le 14/12 : la règle est vérifiée sur le hip thrust)
+  const ht = p07.exercises['hip-thrust'];
+  assert.equal(suggest(ht, after(45, [10, 11, 13]), 'normale').load, 50);
+  assert.equal(plannedInput({ exId: 'hip-thrust', ex: ht, setIdx: 0, history: after(45, [10, 11, 13]), weekType: 'normale' }).load, 50);
+  assert.equal(suggest(ht, after(45, [12, 12, 12]), 'normale').load, 45, 'dépasser, pas atteindre');
+  assert.deepEqual(plannedInput({ exId: 'hip-thrust', ex: ht, setIdx: 1, history: after(45, [10, 11, 12]), weekType: 'normale' }), { load: 45, reps: 11 });
   const rdl = p07.exercises['sdt-roumain'];
   assert.equal(suggest(rdl, after(24, [12, 12, 13]), 'normale').load, 26);
   const mollets = p07.exercises['mollet-presse'];
   assert.equal(suggest(mollets, after(140, [15, 15, 16]), 'normale').load, 145);
 
   // séances suivantes : on repart de la dernière séance, pas de saut à 65 kg
-  const logs = [...after(55, [10, 11, 12]), { date: '2026-11-23', weekType: 'normale', sets: [{ load: 60, reps: 10 }] }];
-  assert.equal(suggest(prog('b3-fondations').exercises['leg-curl'], logs, 'normale').load, 60);
+  const logs = [...after(45, [10, 11, 12]), { date: '2026-11-23', weekType: 'normale', sets: [{ load: 50, reps: 10 }] }];
+  assert.equal(suggest(prog('b3-fondations').exercises['hip-thrust'], logs, 'normale').load, 50);
 });
 
 test('semi retiré : plus aucune mention dans les notes, intentions et défis', () => {
@@ -475,7 +477,7 @@ test('squat barre : léger le 07/12 à la place du step-up, lourd le 14/12, séa
     const p = prog(d.from);
     const { program, session } = applyAdjust(p, sess(p, 'jambes'), d.adjust);
     assert.deepEqual(session.blocks.map((b) => b.exercises.join('+')),
-      ['squat-barre', 'hip-thrust', 'sdt-roumain', 'leg-extension', 'mollet-presse', 'leg-curl', 'abduction-couchee+marche-laterale'], iso);
+      ['squat-barre', 'hip-thrust', 'sdt-roumain', 'leg-extension', 'mollet-presse', 'leg-curl-swissball'], iso);
     const sq = program.exercises['squat-barre'];
     assert.deepEqual([sq.sets, sq.repMin, sq.repMax], [sets, repMin, repMax], iso);
     assert.equal(program.exercises['hip-thrust'].sets, 3, iso);
@@ -500,6 +502,6 @@ test('squat après la Trêve : 4 × 5 à 80 kg, consigne genou affichée', () =>
     assert.deepEqual(adj.loads, { 'squat-barre': 80 }, iso);
     const sq = adj.exercises['squat-barre'];
     assert.deepEqual([sq.sets, sq.repMin, sq.repMax], [4, 5, 5], iso);
-    assert.match(sq.note, /48 h/);
+    assert.match(sq.note, /depuis la séance du 14\/12/);
   }
 });

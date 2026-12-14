@@ -31,6 +31,7 @@ export const EXERCISES = Object.fromEntries([
   BW('pompes', 'Pompes', 3, 10, 25, { note: 'Max moins 2 reps (RIR 2), gainage serré' }),
   // Remplacent le pelvic drop, suspendu le 08/12 (genou qui plie = step-down) jusqu'à ce qu'il soit fait genou d'appui fixe.
   BW('abduction-couchee', 'Abduction allongé sur le côté', 3, 12, 15, { note: 'Par côté. Jambe du dessus tendue, légèrement en arrière, pointe de pied vers l\'avant, bassin qui ne bascule pas' }),
+  BW('leg-curl-swissball', 'Leg curl au swiss ball', 3, 8, 12, { note: 'Remplace le leg curl machine (en panne). Allongé sur le dos, talons sur le ballon, bassin levé et gardé haut, ramener les talons vers les fesses. Sans ballon : pieds sur une serviette ou des glisseurs, au sol lisse. Facile la première fois. Si rien ne permet de le faire : une 4e série de soulevé de terre roumain à la place' }),
   BW('marche-laterale', 'Marche latérale élastique', 3, 12, 12, { note: 'Pas par sens. Élastique autour des chevilles ou des genoux, genoux légèrement fléchis et fixes, buste droit' }),
   E('pelvic-drop-lest', 'Pelvic drop lesté sur marche', 3, 10, 12, 1, 'dumbbell', { note: `${ONE}. Debout sur une marche, jambe d'appui presque tendue, bassin qui descend côté libre puis remonte, sans rotation`, start: { load: 6 } }),
   E('pallof-press', 'Pallof press câble', 3, 10, 12, 2.5, 'cable', { note: 'Par côté. Le buste ne tourne pas' }),
@@ -272,9 +273,10 @@ export const CYCLES = [
         one('j1', 'fentes-marchees', 120),
         one('j2', 'leg-extension', 90),
         one('j2b', 'mollet-presse', 60),
-        one('j3', 'leg-curl', 60),
+        // Leg curl machine en panne (décision du coach, 14/12) : swiss ball ; la machine reprend sa place si Benjamin la retrouve.
+        one('j3', 'leg-curl-swissball', 60),
         one('j4', 'hip-thrust', 75),
-        ss('j5', 'abduction-couchee', 'marche-laterale', 45),
+        // Abduction et marche latérale : faites à la maison, 2 fois par semaine hors jambes (coach, 14/12).
         wallball('j6', 75),
       ]),
       session('pec-dos', 'Pec / Dos', 3, 90, [
@@ -324,10 +326,10 @@ export const CYCLES = [
       { index: 1, start: '2026-12-21', note: 'Sans salle, dates provisoires' },
       { index: 2, start: '2026-12-28', sessionsFrom: 'b3-fondations', adjust: { loadFactor: 0.9 }, note: 'Reprise : séances Fondations à 90 %, RIR 3',
         // Décision du coach course le 14/12, après 75 kg × 12 au squat le 14/12 (hors cadre, faute de référence) :
-        // 4 × 5 à 80 kg si aucune sensation au genou pendant et 48 h après le 14/12 et sensation du 08/12 signalée au kiné ;
+        // 4 × 5 à 80 kg si aucune sensation au genou depuis le 14/12 ni à l'échauffement du jour (condition kiné retirée le 14/12) ;
         // sinon 3 × 8 à 60 kg ou squat passé. Charge fixe, pas de hausse au-delà de 80 kg.
         sessionAdjust: { jambes: { ...LEG_SQUAT({ sets: 4, repMin: 5, repMax: 5,
-          note: 'Seulement si aucune sensation au genou (ni gauche ni droit) pendant et dans les 48 h après le 14/12, et sensation du 08/12 signalée au kiné : 4 × 5 à 80 kg, 2 reps en réserve, descente en 3 s, parallèle. Pas au-delà de 80 kg, pas de série à 12 reps. Sinon : 3 × 8 à 60 kg, ou passer l\'exercice.' }),
+          note: 'Seulement si aucune sensation au genou (ni gauche ni droit) depuis la séance du 14/12, ni à l\'échauffement du jour : 4 × 5 à 80 kg, 2 reps en réserve, descente en 3 s, parallèle. Pas au-delà de 80 kg, pas de série à 12 reps. Sinon : 3 × 8 à 60 kg, ou passer l\'exercice. Kiné si la sensation revient, ou en cas de gonflement, blocage, dérobement ou douleur la nuit.' }),
           loads: { 'squat-barre': 80 } } } },
     ],
     sessions: [
@@ -358,7 +360,6 @@ export const CYCLES = [
         one('j1', 'fentes-marchees', 120),
         one('j2', 'presse', 120),
         ss('j3', 'sdt-roumain', 'mollet-presse', 75),
-        ss('j4', 'abduction-couchee', 'marche-laterale', 45),
         { id: 'j5', type: 'emom', exercises: ['wallball-thruster'], minutes: 10, repsPerMinute: 12 },
       ]),
       session('pec-dos', 'Pec / Dos', 3, 90, [
