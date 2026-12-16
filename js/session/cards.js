@@ -103,7 +103,10 @@ function setsChangeTxt(S, st, total) {
   const added = S.log.extraSets?.[st.ex] || 0;
   if (added > 0) return ` · dont ${added} ajoutée${added > 1 ? 's' : ''}`;
   const last = S.histories[st.ex]?.at(-1)?.sets?.length;
-  return last && last !== total ? ` · ${total} prévues aujourd'hui, ${last} la dernière fois` : '';
+  // Le nombre vient du programme du bloc : on le dit, sinon on croit que l'app en a ajouté une (16/12)
+  if (!last || last === total) return '';
+  return last < total ? ` · le bloc en prévoit ${total}, tu en as fait ${last} la dernière fois`
+    : ` · le bloc en prévoit ${total}, tu en avais fait ${last} la dernière fois`;
 }
 
 function cardHTML(S, st) {
