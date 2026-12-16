@@ -27,12 +27,16 @@ export async function renderSession(root, { live, ctx, setCleanup }) {
   const exIds = [...new Set(session.blocks.flatMap((b) => b.exercises))];
   let tests = [];
   try { tests = await Promise.all(testsForLog(plan.resolved, log, exIds).map(async (t) => ({ test: t, ref: await plans.refText(t) }))); } catch (e) { console.error(e); }
+  const prevTimes = {};
+  for (const { test } of tests) {
+    if (test.kind === 'time') { try { prevTimes[test.id] = await plans.previousTimesFor(test, log); } catch (e) { console.error(e); } }
+  }
 
   // État partagé avec cards.js, dialogs.js et rest.js
   const S = {
     root, live, ctx, log, program, session, soundOn,
     steps: [], cur: null, input: null, hold: null,
-    targets: {}, histories: {}, busy: false, restEl: null, offerExtra: null, tests,
+    targets: {}, histories: {}, busy: false, restEl: null, offerExtra: null, tests, prevTimes,
   };
   const exOf = (id) => program.exercises[id];
   S.exOf = exOf;
@@ -116,7 +120,7 @@ export async function renderSession(root, { live, ctx, setCleanup }) {
       await db.saveLog(log);
       const record = recordExcluded(ex, log) ? null : detectRecord(ex, { load, reps }, S.histories[st.ex], earlier);
       // Défi et record restent affichés pendant tout le repos (un toast de 3 s passait inaperçu, 16/12)
-      const fb = challengeFeedback((S.tests || []).map((x) => x.test), st.ex, before, log);
+      const fb = challengeFeedback((S.tests || []).map((x) => x.test), st.ex, before, log, S.prevTimes);
       const banner = [...fb.lines];
       if (record && !fb.lines.some((l) => l.ok)) banner.push({ ok: true, text: record.text });
       if (banner.some((l) => l.ok)) timer.vibrate([60, 40, 60, 40, 160]); else timer.vibrate(40);

@@ -114,6 +114,12 @@ function previousTimes(test, logs, beforeDate) {
     .map((l) => l.sets.filter((s) => ids.includes(s.exerciseId)).reduce((a, s) => a + (Number(s.reps) || 0), 0));
 }
 
+// Chronos des séances passées d'un défi chronométré, pour le retour en direct pendant la séance.
+export async function previousTimesFor(test, log) {
+  const all = await db.listLogs();
+  return previousTimes(test, all.filter((l) => l.id !== log.id && l.status === 'done'), log.date);
+}
+
 // Verdict d'un défi pour une séance donnée.
 export async function evaluateForLog(test, log, logs) {
   const all = logs || await db.listLogs();

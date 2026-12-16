@@ -548,3 +548,17 @@ test('défi en direct : message à la réussite, 3 min de repos après la tentat
   assert.equal(challengeFeedback([d], 'developpe-barre', { sets: [dv(7, 0)] }, { sets: [dv(7, 0), dv(8, 1)] }).lines[0].text, 'Défi réussi : Développé 32 × 7');
   assert.equal(challengeFeedback([d], 'developpe-barre', { sets: [] }, { sets: [dv(7, 0)] }).lines.length, 0);
 });
+
+test('défi chronométré en direct : référence, record battu ou non, répétition générale à la dernière épreuve', () => {
+  const w = { id: 'w', exerciseId: 'wallball-50', kind: 'time', label: '50 wall balls' };
+  const s = (id, sec) => ({ exerciseId: id, setIndex: 0, load: 0, reps: sec });
+  const ref = challengeFeedback([w], 'wallball-50', { sets: [] }, { sets: [s('wallball-50', 192)] });
+  assert.deepEqual(ref.lines, [{ ok: true, text: 'Chrono du défi : 3:12, ta référence pour la suite' }]);
+  assert.equal(challengeFeedback([w], 'wallball-50', { sets: [] }, { sets: [s('wallball-50', 180)] }, { w: [192] }).lines[0].text,
+    'Défi réussi, record battu : 3:00 (meilleur avant : 3:12)');
+  assert.equal(challengeFeedback([w], 'wallball-50', { sets: [] }, { sets: [s('wallball-50', 200)] }, { w: [192] }).lines[0].ok, false);
+  const rg = { id: 'rg', exerciseIds: ['rg-fentes', 'rg-farmer'], kind: 'time', label: 'RG' };
+  assert.equal(challengeFeedback([rg], 'rg-fentes', { sets: [] }, { sets: [s('rg-fentes', 400)] }).lines.length, 0);
+  assert.equal(challengeFeedback([rg], 'rg-farmer', { sets: [s('rg-fentes', 400)] }, { sets: [s('rg-fentes', 400), s('rg-farmer', 410)] }).lines[0].text,
+    'Chrono du défi : 13:30, ta référence pour la suite');
+});

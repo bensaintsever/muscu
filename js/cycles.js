@@ -221,10 +221,22 @@ const sum = (a) => a.reduce((x, y) => x + y, 0);
 
 // Retour immédiat à la validation d'une série d'un défi (maxReps, loadForReps) : message quand il vient
 // d'être réussi, résultat de la tentative d'un défi en une série, et repos d'au moins 3 min après cette tentative.
-export function challengeFeedback(tests, exId, before, after) {
+export function challengeFeedback(tests, exId, before, after, prevTimes = {}) {
   const lines = [];
   let minRest = 0;
   for (const t of tests || []) {
+    // Chrono : verdict quand la dernière épreuve du défi vient d'être saisie
+    if (t.kind === 'time' && testExerciseIds(t).includes(exId)) {
+      const ids = testExerciseIds(t);
+      const complete = (log) => ids.every((id) => setsFor(log, id).length);
+      if (complete(after) && !complete(before)) {
+        const r = evaluateTest(t, after, { previousTimes: prevTimes[t.id] || [] });
+        const text = r.status === 'reference' ? `Chrono du défi : ${r.detail}, ta référence pour la suite`
+          : r.status === 'success' ? `Défi réussi, record battu : ${r.detail}` : `Chrono du défi : ${r.detail}`;
+        lines.push({ ok: r.status !== 'fail', text });
+      }
+      continue;
+    }
     if (!testExerciseIds(t).includes(exId) || !['maxReps', 'loadForReps'].includes(t.kind)) continue;
     const was = evaluateTest(t, before);
     const now = evaluateTest(t, after);
