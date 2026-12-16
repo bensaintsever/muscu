@@ -478,5 +478,7 @@ textarea.note:focus { outline: none; border-color: var(--acc); }
 .challenge .lbl { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #ffd166; }
 .challenge .val { font-weight: 700; margin-top: 2px; }
 .challenge .reason { font-size: 14px; color: var(--dim); margin-top: 2px; }
+.rest-banner { width: 100%; max-width: 480px; margin-bottom: 12px; padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); font-size: 17px; font-weight: 600; text-align: center; }
+.rest-banner.ok { border-color: var(--acc); color: var(--acc); }
 .rest-cue { width: 100%; max-width: 480px; margin-top: 8px; padding: 10px 14px; border-radius: var(--radius); background: var(--card); border: 1px dashed var(--line); color: var(--dim); font-size: 15px; text-align: center; }
 .recap-challenges .chip { margin-left: auto; }

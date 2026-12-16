@@ -82,6 +82,7 @@ function challengeHTML(S, exId) {
       <div class="lbl">Défi de la semaine</div>
       <div class="val">${esc(test.label)}</div>
       ${ref ? `<div class="reason">${esc(ref)}</div>` : ''}
+      ${test.kind === 'maxReps' ? `<div class="reason">Fais-le en 1re série, frais, au poids du corps. 3 min de repos après, puis les séries prévues.</div>` : ''}
     </div>`).join('');
 }
 

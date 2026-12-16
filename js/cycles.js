@@ -219,6 +219,26 @@ export function testsForLog(resolved, log, exerciseIds) {
 const setsFor = (log, id) => (log?.sets || []).filter((s) => s.exerciseId === id);
 const sum = (a) => a.reduce((x, y) => x + y, 0);
 
+// Retour immédiat à la validation d'une série d'un défi (maxReps, loadForReps) : message quand il vient
+// d'être réussi, résultat de la tentative d'un défi en une série, et repos d'au moins 3 min après cette tentative.
+export function challengeFeedback(tests, exId, before, after) {
+  const lines = [];
+  let minRest = 0;
+  for (const t of tests || []) {
+    if (!testExerciseIds(t).includes(exId) || !['maxReps', 'loadForReps'].includes(t.kind)) continue;
+    const was = evaluateTest(t, before);
+    const now = evaluateTest(t, after);
+    const tg = t.target || {};
+    if (now.status === 'success' && was.status !== 'success') {
+      lines.push({ ok: true, text: t.kind === 'maxReps' ? `Défi réussi : ${now.value} reps (objectif ${tg.reps})` : `Défi réussi : ${t.label}` });
+    } else if (t.kind === 'maxReps' && was.status === 'none' && now.status === 'fail') {
+      lines.push({ ok: false, text: `Défi : ${now.value} reps sur ${tg.reps}. Tu peux retenter sur une autre série` });
+    }
+    if (t.kind === 'maxReps' && was.status === 'none') minRest = 180;
+  }
+  return { lines, minRest };
+}
+
 // Verdict d'un défi pour une séance : 'success' | 'fail' | 'reference' (premier chrono) | 'none' (pas tenté).
 export function evaluateTest(test, log, { refLog = null, previousTimes = [] } = {}) {
   const ids = testExerciseIds(test);

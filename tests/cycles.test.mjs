@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PROGRAM, REFERENCE_LOGS } from '../js/program.js';
 import { CYCLES, EXERCISES } from '../js/cycles-data.js';
-import {
+import { challengeFeedback,
   resolveCycles, dayPlan, addDays, weekAdjust, nextPlanned, testsInWeek, testsForLog, nextChallenge, nextRace, evaluateTest, hyroxClassOn, blockAt,
 } from '../js/cycles.js';
 import { buildProgram, splitEdits, applyAdjust } from '../js/layers.js';
@@ -530,4 +530,21 @@ test('jambes de janvier (coach, 15/12) : squat en tête, tapis + thrusters, déf
   assert.deepEqual(j01.blocks, ['squat-barre']);
   assert.equal(j01.ex['squat-barre'].sets, 2);
   assert.deepEqual(j01.adj.loads, { 'squat-barre': 70 });
+});
+
+test('défi en direct : message à la réussite, 3 min de repos après la tentative', () => {
+  const t = { id: 'x', exerciseId: 'traction-pronation', kind: 'maxReps', target: { reps: 13 }, label: 'Tractions 13' };
+  const set = (reps, load = 0, i = 0) => ({ exerciseId: 'traction-pronation', setIndex: i, load, reps });
+  const ok = challengeFeedback([t], 'traction-pronation', { sets: [] }, { sets: [set(14)] });
+  assert.deepEqual(ok.lines, [{ ok: true, text: 'Défi réussi : 14 reps (objectif 13)' }]);
+  assert.equal(ok.minRest, 180);
+  const ko = challengeFeedback([t], 'traction-pronation', { sets: [] }, { sets: [set(11)] });
+  assert.equal(ko.lines[0].ok, false);
+  const after = challengeFeedback([t], 'traction-pronation', { sets: [set(14)] }, { sets: [set(14), set(7, 2.5, 1)] });
+  assert.deepEqual(after, { lines: [], minRest: 0 });
+  assert.deepEqual(challengeFeedback([t], 'pompes', { sets: [] }, { sets: [] }), { lines: [], minRest: 0 });
+  const d = { id: 'd', exerciseId: 'developpe-barre', kind: 'loadForReps', target: { load: 32, reps: 7, sets: 2 }, label: 'Développé 32 × 7' };
+  const dv = (r, i) => ({ exerciseId: 'developpe-barre', setIndex: i, load: 32, reps: r });
+  assert.equal(challengeFeedback([d], 'developpe-barre', { sets: [dv(7, 0)] }, { sets: [dv(7, 0), dv(8, 1)] }).lines[0].text, 'Défi réussi : Développé 32 × 7');
+  assert.equal(challengeFeedback([d], 'developpe-barre', { sets: [] }, { sets: [dv(7, 0)] }).lines.length, 0);
 });

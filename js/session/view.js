@@ -3,7 +3,7 @@
 import * as db from '../db.js';
 import * as prog from '../progression.js';
 import * as plans from '../plan.js';
-import { testsForLog } from '../cycles.js';
+import { testsForLog, challengeFeedback } from '../cycles.js';
 import { detectRecord, recordExcluded } from '../records.js';
 import * as timer from '../timer.js';
 import { fmtLoad, fmtElapsed, closeAllModals, confirmDialog, repsTxt } from '../ui.js';
@@ -111,10 +111,15 @@ export async function renderSession(root, { live, ctx, setCleanup }) {
     try {
       log.sets = log.sets.filter((s) => !(s.exerciseId === st.ex && s.setIndex === st.set));
       const earlier = log.sets.filter((s) => s.exerciseId === st.ex);
+      const before = { sets: [...log.sets] };
       log.sets.push({ exerciseId: st.ex, setIndex: st.set, load, reps, ts: Date.now() });
       await db.saveLog(log);
       const record = recordExcluded(ex, log) ? null : detectRecord(ex, { load, reps }, S.histories[st.ex], earlier);
-      if (record) { timer.vibrate([60, 40, 60, 40, 160]); toast(record.text, 3500); } else timer.vibrate(40);
+      // Défi et record restent affichés pendant tout le repos (un toast de 3 s passait inaperçu, 16/12)
+      const fb = challengeFeedback((S.tests || []).map((x) => x.test), st.ex, before, log);
+      const banner = [...fb.lines];
+      if (record && !fb.lines.some((l) => l.ok)) banner.push({ ok: true, text: record.text });
+      if (banner.some((l) => l.ok)) timer.vibrate([60, 40, 60, 40, 160]); else timer.vibrate(40);
       await offerRestChange(S);
       // Les étapes ont pu être reconstruites (repos du bloc modifié) : on reprend la version à jour
       const done = S.steps.find((s) => s.key === st.key) || st;
@@ -122,6 +127,7 @@ export async function renderSession(root, { live, ctx, setCleanup }) {
       S.offerExtra = isLastSetOf(S.steps, st) ? st.ex : null;
       const next = S.firstUndone(done.idx + 1);
       if (!next) {
+        if (banner.length) toast(banner.map((l) => l.text).join(' · '), 5000);
         // Fin de séance : on laisse la place à une série de plus avant de terminer
         if (S.offerExtra) { S.moveTo(null); S.draw(); return; }
         await finish(false); return;
@@ -129,7 +135,8 @@ export async function renderSession(root, { live, ctx, setCleanup }) {
       S.moveTo(next);
       S.ensureTarget(next.ex).catch(() => {});
       const rest = done.kind === 'emom' ? emomRest(done) : done.rest;
-      if (rest > 0) await beginRest(S, rest, done.blockIdx);
+      if (rest > 0) await beginRest(S, Math.max(rest, fb.minRest), done.blockIdx, banner);
+      else if (banner.length) toast(banner.map((l) => l.text).join(' · '), 5000);
       await S.go();
     } catch (e) {
       console.error(e);

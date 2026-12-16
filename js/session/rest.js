@@ -45,13 +45,13 @@ export async function offerRestChange(S) {
   S.ctx.toast('Repos du bloc mis à jour');
 }
 
-export async function beginRest(S, seconds, blockIdx) {
+export async function beginRest(S, seconds, blockIdx, banner = []) {
   const { log } = S;
   try { S.soundOn = await db.getSetting('soundOn', true); } catch { /* garde la valeur */ }
   const endsAt = Date.now() + seconds * 1000;
   log.restEndsAt = endsAt;
   log.restTotal = seconds * 1000;
-  log.restInfo = { blockIdx, planned: seconds, adjusted: seconds };
+  log.restInfo = { blockIdx, planned: seconds, adjusted: seconds, ...(banner.length ? { banner } : {}) };
   await db.saveLog(log);
   showRest(S, endsAt, seconds * 1000);
 }
@@ -85,6 +85,7 @@ export function showRest(S, endsAt, totalMs) {
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-label', 'Repos');
   el.innerHTML = `
+    ${(log.restInfo?.banner || []).map((l) => `<div class="rest-banner${l.ok ? ' ok' : ''}" role="status">${esc(l.text)}</div>`).join('')}
     <div class="lbl">Repos</div>
     <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="54"/>
       <circle class="fg" cx="60" cy="60" r="54" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="0"/></svg>
