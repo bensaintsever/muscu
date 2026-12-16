@@ -413,8 +413,9 @@ export const CYCLES = [
       { id: 'b4-traction', weekday: 3, exerciseId: 'traction-pronation', kind: 'maxReps', target: { reps: 16 },
         // 16 et non 14 : 14 déjà faites au défi du 16/12. Validé par Benjamin le 16/12.
         label: 'Tractions pronation : 16 reps en une série, poids du corps' },
-      { id: 'b4-developpe', weekday: 5, exerciseId: 'developpe-barre', kind: 'loadForReps', target: { load: 37.5, reps: 3, sets: 1 },
-        label: 'Développé debout 37,5 kg × 3' },
+      { id: 'b4-developpe', weekday: 5, exerciseId: 'developpe-barre', kind: 'loadForReps', target: { load: 38, reps: 3, sets: 1 },
+        // 38 et non 37,5 : ses disques font 32, 35 puis 38 kg (Benjamin, 16/12, à confirmer à la salle).
+        label: 'Développé debout 38 kg × 3' },
       { id: 'b4-wallball', weekday: 6, exerciseId: 'wallball-100', kind: 'time', label: '100 wall balls 6 kg, chrono' },
     ] },
   },
