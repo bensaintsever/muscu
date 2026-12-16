@@ -410,8 +410,9 @@ export const CYCLES = [
         // 36 kg et non 44 : deux mois sans fentes (genou), dernière séance pleine 40 × 12 × 3 le 06/10. Choix de Benjamin le 15/12.
         label: 'Fentes marchées 36 kg × 3 × 12, RIR 1' },
       { id: 'b4-fentes-100', weekday: 1, exerciseId: 'fentes-100m', kind: 'time', label: '100 m de fentes marchées 20 kg, chrono' },
-      { id: 'b4-traction', weekday: 3, exerciseId: 'traction-pronation', kind: 'maxReps', target: { reps: 14 },
-        label: 'Tractions pronation : 14 reps en une série, poids du corps' },
+      { id: 'b4-traction', weekday: 3, exerciseId: 'traction-pronation', kind: 'maxReps', target: { reps: 16 },
+        // 16 et non 14 : 14 déjà faites au défi du 16/12. Validé par Benjamin le 16/12.
+        label: 'Tractions pronation : 16 reps en une série, poids du corps' },
       { id: 'b4-developpe', weekday: 5, exerciseId: 'developpe-barre', kind: 'loadForReps', target: { load: 37.5, reps: 3, sets: 1 },
         label: 'Développé debout 37,5 kg × 3' },
       { id: 'b4-wallball', weekday: 6, exerciseId: 'wallball-100', kind: 'time', label: '100 wall balls 6 kg, chrono' },
