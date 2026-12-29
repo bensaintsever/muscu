@@ -204,10 +204,10 @@ test('migration : programme déjà modifié à la main appliqué aux blocs, rien
   assert.equal(p1.exercises['elevation-laterale'].note, 'Coudes hauts');
   assert.equal(p1.exercises['traction-pronation'].sets, 4, 'le format du bloc l\'emporte sur un réglage antérieur');
   assert.equal(sess(p1, 'jambes').blocks[0].rest, 150);
-  // Bloc 3 : même paire élévation poulie + face pull, repos réglé à la main repris ; ancre prescrite à 2 min gardée
+  // Bloc 3 : même paire élévation poulie + face pull, repos réglé à la main repris ; ancre prescrite à 3 min gardée
   const p3 = prog('b3-fondations', { stored: old });
   assert.equal(sess(p3, 'epaule-bras').blocks[1].rest, 70);
-  assert.equal(sess(p3, 'epaule-bras').blocks[0].rest, 120);
+  assert.equal(sess(p3, 'epaule-bras').blocks[0].rest, 180);
   // Le programme enregistré n'est jamais modifié par la lecture
   assert.deepEqual(old, before);
   assert.deepEqual(prog('b0-actuel', { stored: old }).sessions.map(({ source, ...s }) => s), old.sessions);

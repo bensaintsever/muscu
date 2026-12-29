@@ -298,7 +298,7 @@ export const CYCLES = [
         one('pd5', 'reverse-crunch', 45),
       ]),
       session('epaule-bras', 'Épaule / Bras', 5, 75, [
-        anchor('eb1', 'developpe-barre'),
+        { ...anchor('eb1', 'developpe-barre'), rest: 180 },
         ss('eb2', 'elevation-laterale-poulie', 'face-pull'),
         ss('eb3', 'barre-front-ez', 'curl-incline'),
         ss('eb4', 'pushdown-corde', 'curl-marteau-cable', 60),
@@ -407,7 +407,7 @@ export const CYCLES = [
         one('pd5', 'suitcase-carry', 45),
       ]),
       session('epaule-bras', 'Épaule / Bras', 5, 75, [
-        anchor('eb1', 'developpe-barre'),
+        { ...anchor('eb1', 'developpe-barre'), rest: 180 },
         ss('eb2', 'elevation-laterale-poulie', 'face-pull'),
         ss('eb3', 'curl-incline', 'barre-front-ez'),
         ss('eb4', 'pushdown-corde', 'curl-marteau-cable', 60),
