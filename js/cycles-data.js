@@ -129,6 +129,10 @@ const LEG_SQUAT = (squat, extra = {}) => ({ ...LEG_RAMP, leadBlocks: [one('jx1',
 const KNEE_STOP = 'Sensation au genou qui passe en moins de 5 min : on continue ; sinon arrêter l\'exercice et ne pas le retenter ce jour-là. Pas de course aujourd\'hui.';
 const RAMP_NOTE = 'Sans fentes ni thrusters. 8-12 reps (mollets 12-15), 2-3 reps en réserve, jamais à l\'échec.';
 const maison = (weekday) => session('wallball-maison', 'Wall balls maison', weekday, 90, [one('w1', 'wallball-reel')], { home: true });
+const DEFI_DEVELOPPE = {
+  loads: { 'developpe-barre': 32, 'elevation-laterale-poulie': 3.75, 'face-pull': 20 },
+  exercises: { 'developpe-barre': { repMin: 7 } },
+};
 const chrono = (id, exId) => session(id, 'Wall balls, chrono', 6, 60, [one('c1', exId)], { home: true, scheduledOnly: true });
 
 const atlasA = [{ id: 'a1', type: 'circuit', restBetween: 60, rest: 60, exercises: ['pompes', 'rowing-elastique', 'pompes-piquees', 'elevation-elastique', 'pull-apart'] }];
@@ -320,7 +324,8 @@ export const CYCLES = [
         label: 'Fentes marchées : retrouver 40 kg × 3 × 12, RIR 1 au plus bas' },
       { id: 'b3-traction', date: '2026-12-16', sessionId: 'pec-dos', exerciseId: 'traction-pronation', kind: 'maxReps', target: { reps: 13 },
         label: 'Tractions pronation : 13 reps en une série, poids du corps' },
-      { id: 'b3-developpe', date: '2026-12-18', sessionId: 'epaule-bras', exerciseId: 'developpe-barre', kind: 'loadForReps', target: { load: 32, reps: 7, sets: 4 },
+      // Prévu le 18/12, séance sautée avant les vacances : reporté au 29/12 (Benjamin).
+      { id: 'b3-developpe', date: '2026-12-29', sessionId: 'epaule-bras', exerciseId: 'developpe-barre', kind: 'loadForReps', target: { load: 32, reps: 7, sets: 4 },
         label: 'Développé debout 32 kg × 7 sur 4 séries' },
       { id: 'b3-wallball', date: '2026-12-19', exerciseId: 'wallball-50', kind: 'time', label: 'Premier chrono : 50 wall balls 6 kg' },
     ] },
@@ -341,7 +346,13 @@ export const CYCLES = [
           // Fentes et wall balls levées le 15/12, mais pas la semaine du retour du squat lourd (« ne pas tout augmenter
           // la même semaine », coach) et séance à ~75 min sinon : elles reviennent avec les séances de janvier.
           dropExercises: ['hip-thrust', 'fentes-marchees'], dropTypes: ['interval'],
-          loads: { 'squat-barre': 80 } } } },
+          loads: { 'squat-barre': 80 } },
+          // Défi développé reporté : charge pleine sur le développé, charges du bilan du 11/12 en épaules, le reste à 90 %.
+          'epaule-bras': DEFI_DEVELOPPE } },
+    ],
+    schedule: [
+      { date: '2026-12-29', sessionId: 'epaule-bras', note: 'Défi développé, reporté du 18/12', adjust: DEFI_DEVELOPPE },
+      { date: '2027-01-01', sessionId: null, note: 'Épaule / Bras avancée au 29/12' },
     ],
     sessions: [
       session('treve-a', 'Trêve A (sans salle)', 3, 60, [...atlasA, one('t2', 'fentes-bulgares-pdc', 60)], { home: true }),

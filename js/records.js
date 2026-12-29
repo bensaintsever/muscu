@@ -7,7 +7,7 @@ const fmt = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
 // facteur global réduit (reprise, rappel), ni pour les distances et les chronos.
 export function recordExcluded(ex, log) {
   if (!ex || (ex.repUnit && ex.repUnit !== 'reps')) return true;
-  if (log.adjust?.loadFactor < 1) return true;
+  if (log.adjust?.loadFactor < 1 && log.adjust.loads?.[ex.id] == null) return true;
   if (ex.undulates && (log.weekType === 'moyenne' || log.weekType === 'legere' || log.legFactor < 1)) return true;
   return false;
 }

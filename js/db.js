@@ -276,7 +276,8 @@ export async function getExerciseHistory(exerciseId) {
       sets,
     };
     if (log.legFactor < 1) entry.legFactor = log.legFactor;
-    if (log.adjust?.loadFactor < 1) entry.loadFactor = log.adjust.loadFactor;
+    // Une charge fixée (défi) n'est pas allégée par le facteur du jour : la séance compte pour la progression
+    if (log.adjust?.loadFactor < 1 && log.adjust.loads?.[exerciseId] == null) entry.loadFactor = log.adjust.loadFactor;
     history.push(entry);
   }
   return history;

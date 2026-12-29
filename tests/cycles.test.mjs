@@ -562,3 +562,18 @@ test('défi chronométré en direct : référence, record battu ou non, répéti
   assert.equal(challengeFeedback([rg], 'rg-farmer', { sets: [s('rg-fentes', 400)] }, { sets: [s('rg-fentes', 400), s('rg-farmer', 410)] }).lines[0].text,
     'Chrono du défi : 13:30, ta référence pour la suite');
 });
+
+test('défi développé reporté au 29/12 : visible, à 32 kg malgré la semaine à 90 %', () => {
+  const d = day('2026-12-29');
+  assert.equal(d.sessionId, 'epaule-bras');
+  for (const adj of [d.adjust, weekAdjust(d.week, 'epaule-bras')]) {
+    assert.equal(adj.loads['developpe-barre'], 32);
+    assert.equal(adj.exercises['developpe-barre'].repMin, 7);
+    assert.equal(adj.loadFactor, 0.9);
+  }
+  assert.deepEqual(testsForLog(R, { date: '2026-12-29', sessionId: 'epaule-bras' }, ['developpe-barre']).map((t) => t.id), ['b3-developpe']);
+  assert.equal(day('2027-01-01').sessionId, null);
+  const dev = { id: 'developpe-barre', unit: 'kg' };
+  assert.ok(!recordExcluded(dev, { adjust: d.adjust }));
+  assert.ok(recordExcluded({ id: 'curl-incline', unit: 'kg' }, { adjust: d.adjust }));
+});
