@@ -572,7 +572,8 @@ test('défi développé reporté au 29/12 : visible, à 32 kg malgré la semaine
     assert.equal(adj.loadFactor, 0.9);
   }
   assert.deepEqual(testsForLog(R, { date: '2026-12-29', sessionId: 'epaule-bras' }, ['developpe-barre']).map((t) => t.id), ['b3-developpe']);
-  assert.equal(day('2027-01-01').sessionId, null);
+  assert.deepEqual(['2026-12-30', '2026-12-31', '2027-01-01'].map((x) => day(x).sessionId), [null, 'pec-dos', null]);
+  assert.equal(day('2026-12-31').adjust.loadFactor, 0.9);
   const dev = { id: 'developpe-barre', unit: 'kg' };
   assert.ok(!recordExcluded(dev, { adjust: d.adjust }));
   assert.ok(recordExcluded({ id: 'curl-incline', unit: 'kg' }, { adjust: d.adjust }));

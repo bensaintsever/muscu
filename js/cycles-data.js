@@ -11,8 +11,8 @@ export const CYCLES_DEFAULTS = {
 // Cours Hyrox : le jeudi, sauf exceptions. Pas de cours du 23/10 au 22/11 (genou), reprise à confirmer avec le coach course.
 export const HYROX_CLASS = {
   weekday: 4,
-  extra: ['2026-10-12'],
-  skip: ['2026-10-15'],
+  extra: ['2026-10-12', '2026-12-30'],
+  skip: ['2026-10-15', '2026-12-31'],
   pauses: [['2026-10-23', '2026-11-11'], ['2026-12-21', '2026-12-27']],
   minDaysBeforeRace: 3,
 };
@@ -352,6 +352,8 @@ export const CYCLES = [
     ],
     schedule: [
       { date: '2026-12-29', sessionId: 'epaule-bras', note: 'Défi développé, reporté du 18/12', adjust: DEFI_DEVELOPPE },
+      { date: '2026-12-30', sessionId: null, note: 'Hyrox, Pec / Dos décalée au 31/12' },
+      { date: '2026-12-31', sessionId: 'pec-dos', note: 'Décalée du 30/12 (Hyrox la veille)' },
       { date: '2027-01-01', sessionId: null, note: 'Épaule / Bras avancée au 29/12' },
     ],
     sessions: [
