@@ -516,7 +516,7 @@ test('jambes de janvier (coach, 15/12) : squat en tête, tapis + thrusters, déf
     return { blocks: r.session.blocks.map((b) => b.exercises.join('+')), ex: r.program.exercises, adj: weekAdjust(d.week, 'jambes') }; };
   const j04 = plan('2027-01-04');
   assert.deepEqual(j04.blocks, ['squat-barre', 'fentes-marchees', 'sdt-roumain+mollet-presse', 'course-tapis+thruster-circuit']);
-  assert.deepEqual(j04.adj.loads, { 'fentes-marchees': 28, 'thruster-circuit': 20 });
+  assert.deepEqual(j04.adj.loads, { 'squat-barre': 80, 'fentes-marchees': 28, 'thruster-circuit': 20 });
   assert.equal(j04.ex['squat-barre'].sets, 4);
   const j11 = plan('2027-01-11');
   assert.deepEqual(j11.blocks, ['squat-barre', 'fentes-marchees', 'fentes-100m']);

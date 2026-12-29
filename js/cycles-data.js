@@ -368,7 +368,8 @@ export const CYCLES = [
     // puis tapis enchaîné avec des thrusters (pas de wall balls en salle). Le tapis est la seule course du lundi.
     weeks: [
       { index: 1, legs: 'normale', note: 'Jambes : squat en tête, fentes reprises à 28 kg, circuit tapis + thrusters',
-        sessionAdjust: { jambes: { loads: { 'fentes-marchees': 28, 'thruster-circuit': 20 } } } },
+        // Squat à 80 kg ici : la séance du 28/12 n'a pas été faite (coach, 29/12).
+        sessionAdjust: { jambes: { loads: { 'squat-barre': 80, 'fentes-marchees': 28, 'thruster-circuit': 20 } } } },
       { index: 2, legs: 'normale', note: 'Défi : fentes 36 kg, puis 100 m de fentes chronométrés',
         sessionAdjust: { jambes: { dropTypes: ['circuit', 'superset'], extraBlocks: [one('jx', 'fentes-100m', 0)],
           exercises: { 'squat-barre': { sets: 3, repMin: 5, repMax: 5, note: 'Charge du 04/01, sans hausse : le défi fentes suit' } } } } },
