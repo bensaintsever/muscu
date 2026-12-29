@@ -265,7 +265,7 @@ body.in-session .toast { bottom: calc(108px + var(--sab)); }
 .set-dots .set-dot.done { background: var(--dim); }
 .set-dots .set-dot.now { background: var(--acc); }
 .set-dots .set-dot.extra { outline: 1px dashed var(--dim); outline-offset: 1px; }
-.ex-note { margin-top: 8px; font-size: 14px; color: var(--dim); font-style: italic; }
+.ex-note { white-space: pre-line; margin-top: 8px; font-size: 14px; color: var(--dim); font-style: italic; }
 
 .target {
   margin-top: 14px; padding: 12px 14px; border-radius: 10px;

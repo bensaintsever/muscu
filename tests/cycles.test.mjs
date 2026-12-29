@@ -578,3 +578,10 @@ test('défi développé reporté au 29/12 : visible, à 32 kg malgré la semaine
   assert.ok(!recordExcluded(dev, { adjust: d.adjust }));
   assert.ok(recordExcluded({ id: 'curl-incline', unit: 'kg' }, { adjust: d.adjust }));
 });
+
+test('face pull : consignes de l\'analyse vidéo du 29/12, 17,5 kg à la séance suivante', () => {
+  for (const id of ['b3-fondations', 'b4-moteur', 'b5-duo']) assert.match(prog(id).exercises['face-pull'].note, /bassin n'avance pas/, id);
+  const d = day('2027-01-08');
+  assert.equal(d.sessionId, 'epaule-bras');
+  assert.equal(d.adjust.loads['face-pull'], 17.5);
+});

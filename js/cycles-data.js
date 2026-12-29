@@ -35,7 +35,8 @@ export const EXERCISES = Object.fromEntries([
   BW('marche-laterale', 'Marche latérale élastique', 3, 12, 12, { note: 'Pas par sens. Élastique autour des chevilles ou des genoux, genoux légèrement fléchis et fixes, buste droit' }),
   E('pelvic-drop-lest', 'Pelvic drop lesté sur marche', 3, 10, 12, 1, 'dumbbell', { note: `${ONE}. Debout sur une marche, jambe d'appui presque tendue, bassin qui descend côté libre puis remonte, sans rotation`, start: { load: 6 } }),
   E('pallof-press', 'Pallof press câble', 3, 10, 12, 2.5, 'cable', { note: 'Par côté. Le buste ne tourne pas' }),
-  E('face-pull', 'Face pull corde', 3, 12, 15, 2.5, 'cable'),
+  // Consignes tirées de l'analyse vidéo du 29/12 (20 kg puis 17,5 kg) : le bassin avançait et le dos cambrait à chaque rep.
+  E('face-pull', 'Face pull corde', 3, 12, 15, 2.5, 'cable', { note: '1. Un pied devant, un pied derrière, corps droit : ne te suspends pas au câble\n2. Fessiers et abdos serrés : le bassin n\'avance pas\n3. Tiens 1 seconde, mains aux oreilles\nStop dès que le buste part en arrière. 20 kg quand toutes les séries font 15 reps propres' }),
   E('elevation-laterale-poulie', 'Élévation latérale poulie', 3, 12, 15, 1.25, 'cable', { note: 'Au poste vis-à-vis, comme le face pull', start: { load: 5 } }),
   E('barre-front-halteres', 'Barre au front haltères, banc incliné 45°', 3, 8, 12, 2, 'dumbbell', { note: `Même banc à 45° que le curl. Coudes fixes, les haltères descendent derrière la tête. ${ONE}`, start: { load: 10 } }),
   E('barre-front-ez', 'Barre au front barre EZ, banc 45°', 3, 8, 12, 2.5, 'barbell', { note: 'Charge totale de la barre. Coudes fixes, la barre descend derrière la tête. Même banc que le curl', start: { load: 20 } }),
@@ -369,7 +370,9 @@ export const CYCLES = [
     weeks: [
       { index: 1, legs: 'normale', note: 'Jambes : squat en tête, fentes reprises à 28 kg, circuit tapis + thrusters',
         // Squat à 80 kg ici : la séance du 28/12 n'a pas été faite (coach, 29/12).
-        sessionAdjust: { jambes: { loads: { 'squat-barre': 80, 'fentes-marchees': 28, 'thruster-circuit': 20 } } } },
+        // Face pull : 17,5 kg partout, la 1re série du 29/12 était à 20 kg avec le dos qui compensait.
+        sessionAdjust: { jambes: { loads: { 'squat-barre': 80, 'fentes-marchees': 28, 'thruster-circuit': 20 } },
+          'epaule-bras': { loads: { 'face-pull': 17.5 } } } },
       { index: 2, legs: 'normale', note: 'Défi : fentes 36 kg, puis 100 m de fentes chronométrés',
         sessionAdjust: { jambes: { dropTypes: ['circuit', 'superset'], extraBlocks: [one('jx', 'fentes-100m', 0)],
           exercises: { 'squat-barre': { sets: 3, repMin: 5, repMax: 5, note: 'Charge du 04/01, sans hausse : le défi fentes suit' } } } } },
@@ -388,7 +391,7 @@ export const CYCLES = [
       'farmer-carry': { sets: 3, repMin: 50, repMax: 50 },
       'suitcase-carry': { sets: 2, repMin: 40, repMax: 40 },
       'pompes': { sets: 3, repMin: 15, repMax: 15 },
-      'face-pull': { repMin: 15, repMax: 15 },
+      'face-pull': { repMin: 12, repMax: 15 },
       'elevation-laterale-poulie': { repMin: 12, repMax: 15 },
       'wallball-reel': { repMin: 25, repMax: 30 },
     },
@@ -455,7 +458,7 @@ export const CYCLES = [
       'rowing-poulie-basse': { sets: 3, repMin: 10, repMax: 10 },
       'pompes': { sets: 3, repMin: 15, repMax: 15 },
       'suitcase-carry': { sets: 2, repMin: 40, repMax: 40 },
-      'face-pull': { repMin: 15, repMax: 15 },
+      'face-pull': { repMin: 12, repMax: 15 },
       'elevation-laterale-poulie': { repMin: 12, repMax: 15 },
       'wallball-reel': { repMin: 25, repMax: 30 },
     },
