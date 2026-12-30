@@ -62,7 +62,7 @@ export const EXERCISES = Object.fromEntries([
   E('squat-barre', 'Squat barre', 3, 8, 8, 2.5, 'barbell', { note: 'Barre arrière (ou la variante choisie), jusqu\'au parallèle, descente en 3 s, sans rebond. Charge totale de la barre' }),
   E('hip-thrust', 'Hip thrust barre', 3, 8, 12, 2.5, 'barbell', { start: { load: 40 } }),
   E('farmer-carry', 'Farmer carry haltères', 3, 40, 40, 2, 'dumbbell', { repUnit: 'm', repStep: 10, note: `${ONE}. Distance en mètres`, start: { load: 18 } }),
-  BW('wallball-reel', 'Wall balls 6 kg (maison)', 3, 15, 30, { note: 'Cible à 3 m. Ajoute 5 reps par série chaque semaine' }),
+  BW('wallball-reel', 'Wall balls 6 kg (maison)', 3, 15, 30, { note: 'Cible à 3 m. Maintenance : 15 reps par série, sans augmenter' }),
   E('rowing-barre', 'Rowing barre penché, prise pronation', 3, 8, 10, 2.5, 'barbell', { start: { load: 40 } }),
   E('pompes-lestees', 'Pompes lestées', 3, 8, 12, 2.5, 'bodyweight', { note: 'Charge = disque sur le dos', start: { load: 5 } }),
   E('suitcase-carry', 'Suitcase carry', 3, 30, 30, 2, 'dumbbell', { repUnit: 'm', repStep: 10, note: 'Un haltère, une main, buste droit. Distance par bras', start: { load: 24 } }),
@@ -393,7 +393,7 @@ export const CYCLES = [
       'pompes': { sets: 3, repMin: 15, repMax: 15 },
       'face-pull': { repMin: 12, repMax: 15 },
       'elevation-laterale-poulie': { repMin: 12, repMax: 15 },
-      'wallball-reel': { repMin: 25, repMax: 30 },
+      'wallball-reel': { repMin: 15, repMax: 15 }, // maintenance, ni reps ni poids en plus (coach, 30/12)
     },
     sessions: [
       session('jambes', 'Jambes', 1, 90, [
@@ -457,7 +457,7 @@ export const CYCLES = [
       'suitcase-carry': { sets: 2, repMin: 40, repMax: 40 },
       'face-pull': { repMin: 12, repMax: 15 },
       'elevation-laterale-poulie': { repMin: 12, repMax: 15 },
-      'wallball-reel': { repMin: 25, repMax: 30 },
+      'wallball-reel': { repMin: 15, repMax: 15 }, // maintenance, ni reps ni poids en plus (coach, 30/12)
     },
     sessions: [
       session('jambes', 'Jambes', 1, 90, [
@@ -489,13 +489,14 @@ export const CYCLES = [
       { daysBeforeEvent: [0], sessionId: null, note: 'Hyrox duo mixte' },
       { daysBeforeEvent: [1, 2], sessionId: null, note: 'Rien les 2 jours avant la course' },
       { week: 2, weekday: 1, sessionId: 'repetition-generale', note: 'Répétition générale, remplace la séance jambes' },
-      { week: 2, weekday: 6, sessionId: 'wallball-chrono-100' },
+      // Chrono des 100 retiré à 5 jours de la course (coach, 30/12)
+      { week: 2, weekday: 6, sessionId: 'wallball-maison', note: '2 × 25 faciles, sans chrono',
+        adjust: { exercises: { 'wallball-reel': { sets: 2, repMin: 25, repMax: 25, note: 'Facile, sans chrono. Cible à 3 m' } } } },
       { week: 3, weekday: 6, sessionId: null, note: 'Pas de wall balls maison' },
     ],
     challenge: { week: 2, tests: [
       { id: 'b5-repetition', weekday: 1, exerciseIds: ['rg-fentes', 'rg-farmer', 'rg-thrusters', 'rg-burpees'], kind: 'time',
         label: 'Répétition générale : 4 × (1 km + station), chrono total' },
-      { id: 'b5-wallball', weekday: 6, exerciseId: 'wallball-100', kind: 'time', label: '100 wall balls 6 kg, chrono' },
       { id: 'b5-hyrox', race: true, kind: 'event', label: 'Hyrox duo mixte' },
     ] },
   },
