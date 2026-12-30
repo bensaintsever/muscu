@@ -400,7 +400,8 @@ test('genou : wall balls, thrusters et fentes en pause du 27/10 au 14/12 (presse
   assert.equal(day('2026-12-19').sessionId, 'wallball-chrono-50', 'chrono 50 wall balls');
   const ids = R.flatMap((b) => b.tests).map((t) => t.id);
   assert.ok(!ids.includes('b3-fentes'), 'b3-fentes (14/12, avant la levée)');
-  for (const id of ['b3-wallball', 'b4-fentes', 'b4-wallball']) assert.ok(ids.includes(id), id);
+  for (const id of ['b3-wallball', 'b4-wallball']) assert.ok(ids.includes(id), id);
+  for (const id of ['b4-fentes', 'b4-fentes-100']) assert.ok(!ids.includes(id), `${id} retiré (maintenance, 30/12)`);
   assert.ok(ids.includes('b1-traction') && ids.includes('b3-developpe'));
   // Avant le 27/10 rien ne change
   assert.ok(!day('2026-10-26').adjust.dropExercises.includes('presse'));
@@ -511,19 +512,22 @@ test('squat après la Trêve : 4 × 5 à 80 kg, consigne genou affichée', () =>
   }
 });
 
-test('jambes de janvier (coach, 15/12) : squat en tête, tapis + thrusters, défi fentes, affûtage', () => {
+test('jambes de janvier en maintenance (coach, 30/12) : charges stables, pas de défi fentes, affûtage', () => {
   const plan = (iso) => { const d = day(iso); const p = prog(d.from); const r = applyAdjust(p, sess(p, 'jambes'), weekAdjust(d.week, 'jambes'));
     return { blocks: r.session.blocks.map((b) => b.exercises.join('+')), ex: r.program.exercises, adj: weekAdjust(d.week, 'jambes') }; };
   const j04 = plan('2027-01-04');
   assert.deepEqual(j04.blocks, ['squat-barre', 'fentes-marchees', 'sdt-roumain+mollet-presse', 'course-tapis+thruster-circuit']);
-  assert.deepEqual(j04.adj.loads, { 'squat-barre': 80, 'fentes-marchees': 28, 'thruster-circuit': 20 });
+  assert.deepEqual(j04.adj.loads, { 'squat-barre': 80, 'fentes-marchees': 20, 'sdt-roumain': 24, 'mollet-presse': 170, 'thruster-circuit': 20 });
   assert.equal(j04.ex['squat-barre'].sets, 4);
   const j11 = plan('2027-01-11');
-  assert.deepEqual(j11.blocks, ['squat-barre', 'fentes-marchees', 'fentes-100m']);
+  assert.deepEqual(j11.blocks, ['squat-barre', 'fentes-marchees']);
+  assert.deepEqual(j11.adj.loads, { 'squat-barre': 80, 'fentes-marchees': 20 });
+  assert.deepEqual([j11.ex['fentes-marchees'].sets, j11.ex['fentes-marchees'].repMin], [3, 12]);
   assert.equal(j11.ex['squat-barre'].sets, 3);
   const j18 = plan('2027-01-18');
   assert.deepEqual(j18.blocks, ['squat-barre', 'course-tapis+thruster-circuit']);
   assert.equal(j18.ex['thruster-circuit'].repMin, 20);
+  assert.deepEqual(j18.adj.loads, { 'squat-barre': 80, 'thruster-circuit': 20 });
   assert.equal(j18.ex['course-tapis'].repMin, 500);
   assert.equal(day('2027-01-25').sessionId, 'repetition-generale');
   const j01 = plan('2027-02-01');

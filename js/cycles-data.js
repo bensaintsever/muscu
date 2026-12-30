@@ -368,17 +368,17 @@ export const CYCLES = [
     // Jambes de janvier décidées par le coach course le 15/12 : squat en tête, fentes, SDT + mollets,
     // puis tapis enchaîné avec des thrusters (pas de wall balls en salle). Le tapis est la seule course du lundi.
     weeks: [
-      { index: 1, legs: 'normale', note: 'Jambes : squat en tête, fentes reprises à 28 kg, circuit tapis + thrusters',
-        // Squat à 80 kg ici : la séance du 28/12 n'a pas été faite (coach, 29/12).
+      { index: 1, legs: 'normale', note: 'Jambes en maintenance : charges stables, circuit tapis + thrusters',
+        // Jambes en maintenance (coach, 30/12) : gênes au genou gauche quelques heures après l'effort. Aucune hausse de charge.
         // Face pull : 17,5 kg partout, la 1re série du 29/12 était à 20 kg avec le dos qui compensait.
-        sessionAdjust: { jambes: { loads: { 'squat-barre': 80, 'fentes-marchees': 28, 'thruster-circuit': 20 } },
+        sessionAdjust: { jambes: { loads: { 'squat-barre': 80, 'fentes-marchees': 20, 'sdt-roumain': 24, 'mollet-presse': 170, 'thruster-circuit': 20 } },
           'epaule-bras': { loads: { 'face-pull': 17.5 } } } },
-      { index: 2, legs: 'normale', note: 'Défi : fentes 36 kg, puis 100 m de fentes chronométrés',
-        sessionAdjust: { jambes: { dropTypes: ['circuit', 'superset'], extraBlocks: [one('jx', 'fentes-100m', 0)],
-          exercises: { 'squat-barre': { sets: 3, repMin: 5, repMax: 5, note: 'Charge du 04/01, sans hausse : le défi fentes suit' } } } } },
+      { index: 2, legs: 'normale', note: 'Jambes en maintenance : squat et fentes, sans défi',
+        sessionAdjust: { jambes: { dropTypes: ['circuit', 'superset'], loads: { 'squat-barre': 80, 'fentes-marchees': 20 },
+          exercises: { 'squat-barre': { sets: 3, repMin: 5, repMax: 5, note: 'Maintenance : 80 kg, sans hausse' } } } } },
     ],
     overrides: {
-      'squat-barre': { sets: 4, repMin: 5, repMax: 5, note: 'Avant : 5 min de tapis facile. +2,5 kg quand les 4 séries passent avec 2 reps en réserve, jamais à l\'échec' },
+      'squat-barre': { sets: 4, repMin: 5, repMax: 5, note: 'Avant : 5 min de tapis facile. Maintenance : 80 kg, sans hausse, jamais à l\'échec' },
       'sdt-roumain': { sets: 3, repMin: 8, repMax: 10 },
       'mollet-presse': { sets: 3, repMin: 12, repMax: 15 },
       'course-tapis': { sets: 3, repMin: 400, repMax: 400, note: '11 km/h (5\'27/km), puis les thrusters sans pause. Ta seule course du lundi' },
@@ -423,10 +423,7 @@ export const CYCLES = [
       { week: 'last', weekday: 6, sessionId: 'wallball-chrono-100' },
     ],
     challenge: { week: 'last', tests: [
-      { id: 'b4-fentes', weekday: 1, exerciseId: 'fentes-marchees', kind: 'loadForReps', target: { load: 36, reps: 12, sets: 3 },
-        // 36 kg et non 44 : deux mois sans fentes (genou), dernière séance pleine 40 × 12 × 3 le 06/10. Choix de Benjamin le 15/12.
-        label: 'Fentes marchées 36 kg × 3 × 12, RIR 1' },
-      { id: 'b4-fentes-100', weekday: 1, exerciseId: 'fentes-100m', kind: 'time', label: '100 m de fentes marchées 20 kg, chrono' },
+      // Défis fentes (36 kg × 3 × 12 et 100 m chrono) retirés le 30/12 : jambes en maintenance (coach).
       { id: 'b4-traction', weekday: 3, exerciseId: 'traction-pronation', kind: 'maxReps', target: { reps: 16 },
         // 16 et non 14 : 14 déjà faites au défi du 16/12. Validé par Benjamin le 16/12.
         label: 'Tractions pronation : 16 reps en une série, poids du corps' },
@@ -440,7 +437,7 @@ export const CYCLES = [
     id: 'b5-duo', name: 'Duo', relative: 'duo',
     intent: 'Enchaîner course et stations comme le jour J, arriver frais.',
     weeks: [
-      { index: 1, legs: 'normale' },
+      { index: 1, legs: 'normale', sessionAdjust: { jambes: { loads: { 'squat-barre': 80, 'thruster-circuit': 20 } } } },
       { index: 2, legs: 'normale', isChallenge: true, note: 'Répétition générale lundi' },
       // Affûtage (coach, 15/12) : squat 2 × 5 vers 70 kg, rien d'autre de lourd, pas de circuit.
       { index: 3, legs: 'normale', adjust: { volume: 0.5, dropTypes: ['circuit'] }, note: 'Affûtage : volume divisé par deux',
