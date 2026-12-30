@@ -39,7 +39,7 @@ export const EXERCISES = Object.fromEntries([
   E('face-pull', 'Face pull corde', 3, 12, 15, 2.5, 'cable', { note: '1. Un pied devant, un pied derrière, corps droit : ne te suspends pas au câble\n2. Fessiers et abdos serrés : le bassin n\'avance pas\n3. Tiens 1 seconde, mains aux oreilles\nStop dès que le buste part en arrière. 20 kg quand toutes les séries font 15 reps propres' }),
   E('elevation-laterale-poulie', 'Élévation latérale poulie', 3, 12, 15, 1.25, 'cable', { note: 'Au poste vis-à-vis, comme le face pull', start: { load: 5 } }),
   E('barre-front-halteres', 'Barre au front haltères, banc incliné 45°', 3, 8, 12, 2, 'dumbbell', { note: `Même banc à 45° que le curl. Coudes fixes, les haltères descendent derrière la tête. ${ONE}`, start: { load: 10 } }),
-  E('barre-front-ez', 'Barre au front barre EZ, banc 45°', 3, 8, 12, 2.5, 'barbell', { note: 'Charge totale de la barre. Coudes fixes, la barre descend derrière la tête. Même banc que le curl', start: { load: 20 } }),
+  E('barre-front-ez', 'Barre au front barre EZ, banc 45°', 3, 8, 12, 2.5, 'barbell', { note: '1. La barre passe derrière la tête à chaque rep\n2. Coudes pointés vers le plafond, prise un cran plus serrée\nStop dès que tu descends moins bas. Plus lourd quand toutes les séries font 12 reps complètes\nCharge totale de la barre, même banc que le curl', start: { load: 20 } }),
   E('curl-incline', 'Curl incliné haltères, banc 45°', 3, 8, 12, 2, 'dumbbell', { note: `Bras tendus le long du corps, en arrière du buste. Coudes immobiles. ${ONE}`, start: { load: 10 } }),
   E('pushdown-corde', 'Pushdown corde', 3, 10, 15, 2.5, 'cable', { start: { load: 25 } }),
   E('curl-marteau-halteres', 'Curl marteau haltères', 3, 10, 12, 2, 'dumbbell', { note: ONE, start: { load: 12 } }),
@@ -372,7 +372,7 @@ export const CYCLES = [
         // Jambes en maintenance (coach, 30/12) : gênes au genou gauche quelques heures après l'effort. Aucune hausse de charge.
         // Face pull : 17,5 kg partout, la 1re série du 29/12 était à 20 kg avec le dos qui compensait.
         sessionAdjust: { jambes: { loads: { 'squat-barre': 80, 'fentes-marchees': 20, 'sdt-roumain': 24, 'mollet-presse': 170, 'thruster-circuit': 20 } },
-          'epaule-bras': { loads: { 'face-pull': 17.5 } } } },
+          'epaule-bras': { loads: { 'face-pull': 17.5, 'barre-front-ez': 20 } } } },
       { index: 2, legs: 'normale', note: 'Jambes en maintenance : squat et fentes, sans défi',
         sessionAdjust: { jambes: { dropTypes: ['circuit', 'superset'], loads: { 'squat-barre': 80, 'fentes-marchees': 20 },
           exercises: { 'squat-barre': { sets: 3, repMin: 5, repMax: 5, note: 'Maintenance : 80 kg, sans hausse' } } } } },

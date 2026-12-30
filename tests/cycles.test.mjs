@@ -588,6 +588,8 @@ test('face pull : consignes de l\'analyse vidéo du 29/12, 17,5 kg à la séance
   const d = day('2027-01-08');
   assert.equal(d.sessionId, 'epaule-bras');
   assert.equal(d.adjust.loads['face-pull'], 17.5);
+  assert.equal(d.adjust.loads['barre-front-ez'], 20);
+  assert.match(prog('b4-moteur').exercises['barre-front-ez'].note, /derrière la tête à chaque rep/);
 });
 
 test('wall balls en maintenance (coach, 30/12) : 3 × 15 puis 3 × 25 stables, chrono du 30/01 retiré, celui du 16/01 gardé', () => {
