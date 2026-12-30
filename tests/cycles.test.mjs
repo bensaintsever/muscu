@@ -590,11 +590,11 @@ test('face pull : consignes de l\'analyse vidéo du 29/12, 17,5 kg à la séance
   assert.equal(d.adjust.loads['face-pull'], 17.5);
 });
 
-test('wall balls en maintenance (coach, 30/12) : samedi stable à 15 reps, chrono du 30/01 retiré, celui du 16/01 gardé', () => {
+test('wall balls en maintenance (coach, 30/12) : 3 × 15 puis 3 × 25 stables, chrono du 30/01 retiré, celui du 16/01 gardé', () => {
   for (const iso of ['2027-01-02', '2027-01-09', '2027-01-23', '2027-01-30']) {
     const d = day(iso); assert.equal(d.sessionId, 'wallball-maison', iso);
     const p = prog(d.from); const ex = applyAdjust(p, sess(p, 'wallball-maison'), d.adjust).program.exercises['wallball-reel'];
-    assert.deepEqual([ex.sets, ex.repMin], iso === '2027-01-30' ? [2, 25] : [3, 15], iso);
+    assert.deepEqual([ex.sets, ex.repMin], { '2027-01-02': [3, 15], '2027-01-30': [2, 25] }[iso] || [3, 25], iso);
     assert.doesNotMatch(ex.note, /Ajoute/);
   }
   assert.equal(day('2027-01-16').sessionId, 'wallball-chrono-100');
