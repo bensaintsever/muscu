@@ -1,5 +1,5 @@
 // Service worker : réseau d'abord (mises à jour rapides), cache en repli (hors ligne en salle).
-const VERSION = '2026-12-30-4';
+const VERSION = '2026-12-31-1';
 const CACHE = `muscu-${VERSION}`;
 const NETWORK_TIMEOUT = 4000;
 
@@ -27,6 +27,9 @@ const ASSETS = [
   'js/history.js',
   'js/settings.js',
   'js/media.js',
+  'js/fiches.js',
+  'js/fiches-data.js',
+  'js/settings-fiches.js',
   'js/clock.js',
   'js/cycles.js',
   'js/cycles-data.js',

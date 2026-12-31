@@ -4,6 +4,7 @@ import * as db from '../db.js';
 import * as timer from '../timer.js';
 import { esc, confirmDialog } from '../ui.js';
 import { mediaHTML } from '../media.js';
+import { ficheButtonHTML, openFiche } from '../fiches.js';
 import { restGroup, stepCount } from './steps.js';
 import { extraOfferHTML } from './cards.js';
 
@@ -20,8 +21,9 @@ export function nextPreviewHTML(S) {
     return `<div class="next-row">${thumb}<div class="n">${esc(gx.name)}</div>
       <div class="t">Série ${g.set + 1}/${total}</div><b class="next-load tnum">${esc(S.planLabel(g.ex, g.set))}</b></div>`;
   }).join('');
+  const fiches = group.map((g) => ficheButtonHTML(g.ex, { short: group.length > 1 })).join('');
   return `<div class="card next-card${group.length > 1 ? ' multi' : ''}">${group.length > 1 ? '' : mediaHTML(st.ex, { size: 'mini', alt: ex.name })}<div class="next-txt"><div class="k">${group.length > 1 ? 'Ensuite · superset' : 'Ensuite'}</div>
-    ${rows}</div></div>`;
+    ${rows}${fiches ? `<div class="next-fiches">${fiches}</div>` : ''}</div></div>`;
 }
 
 // Repos ajusté avec ±15 s : proposé à la validation suivante comme nouveau repos du bloc
@@ -116,11 +118,13 @@ export function showRest(S, endsAt, totalMs) {
   }
 
   el.addEventListener('click', async (e) => {
-    const a = e.target.closest('[data-a]')?.dataset.a;
+    const b = e.target.closest('[data-a]');
+    const a = b?.dataset.a;
     if (!a) return;
     timer.unlockAudio();
     if (a === 'skip') { stopRestUI(S, true); return; }
     if (a === 'extra') { S.acceptExtra(); return; }
+    if (a === 'fiche') { openFiche(b.dataset.ex, S.exOf(b.dataset.ex)?.name); return; }
     const ends = timer.addTime(a === 'plus' ? 15 : -15);
     if (S.soundOn) timer.scheduleBeep((ends - Date.now()) / 1000);
     const rs = timer.restState();

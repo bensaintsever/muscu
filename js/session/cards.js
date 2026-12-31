@@ -2,6 +2,7 @@
 import { esc, fmtN, fmtDate, fmtLoad, fmtSets, fmtElapsed, weekLabel, weekChip, ICONS, repsTxt } from '../ui.js';
 import { mediaHTML } from '../media.js';
 import { targetReps } from './prefill.js';
+import { ficheButtonHTML } from '../fiches.js';
 import { partnerStep, stepCount } from './steps.js';
 
 export function stepperHTML(S, field, value, ex, prefix = '') {
@@ -158,7 +159,7 @@ function cardHTML(S, st) {
   return `<section class="card ex-card">
     ${mediaHTML(st.ex, { size: 'hero', alt: ex.name })}
     ${tags.length ? `<div class="ex-tag">${tags.join('')}</div>` : ''}
-    <h1 class="ex-name">${esc(ex.name)}</h1>
+    <div class="ex-title"><h1 class="ex-name">${esc(ex.name)}</h1>${ficheButtonHTML(st.ex)}</div>
     <div class="ex-set">${unitWord} <b>${st.set + 1}</b> sur ${total}${setsChangeTxt(S, st, total)}</div>
     ${setDotsHTML(S, st, total)}
     ${note ? `<div class="ex-note">${esc(note)}</div>` : ''}

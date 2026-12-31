@@ -97,6 +97,8 @@ export async function renderSettings(container, ctx) {
 
   // Sauvegarde en ligne chargée à part : si elle échoue, le reste des Réglages s'affiche quand même
   let cloud = null;
+  let fiches = null;
+  try { fiches = await (await import('./settings-fiches.js')).fichesSection(ctx); } catch (e) { console.error(e); }
   try { cloud = await (await import('./settings-cloud.js')).cloudSection(ctx); } catch (e) { console.error(e); }
 
   view.append(
@@ -105,6 +107,7 @@ export async function renderSettings(container, ctx) {
     hyroxSection(ctx, plan, hyroxSetting),
     programSection(ctx, plan, day, program),
     ...(cloud ? [cloud] : []),
+    ...(fiches ? [fiches] : []),
     backupSection(ctx, lastExportAt),
     await storageSection(),
   );

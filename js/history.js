@@ -3,6 +3,7 @@
 /* ---------- Fonctions pures (exportées pour les tests) ---------- */
 
 import { mediaHTML } from './media.js';
+import { hasFiche, openFiche } from './fiches.js';
 
 const DAY = 86400000;
 
@@ -469,6 +470,7 @@ async function renderExercise(container, ctx, program, exerciseId) {
   const hero = media(exerciseId, 'hero', ex.name);
   if (hero) view.append(hero);
   if (ex.note) view.append(el('p', { class: 'muted h-exnote', text: ex.note }));
+  if (hasFiche(exerciseId)) view.append(el('button', { type: 'button', class: 'btn btn-block', onclick: () => openFiche(exerciseId, ex.name) }, 'Voir la fiche d\'aide'));
 
   // Prochaine cible
   const override = await ctx.db.getSetting('weekTypeOverride', null);

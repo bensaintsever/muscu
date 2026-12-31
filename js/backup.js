@@ -7,6 +7,7 @@ import { transaction, req, done, SYNC_STORE, markDirty, stampKv, notifyWrite } f
 
 // Clés du store kv qui ne sont pas des réglages utilisateur.
 const INTERNAL_KEYS = new Set(['seeded', 'program', 'migrations', 'logFixes']);
+const FICHES_KEYS = ['fichesPerso', 'fichesPhotos'];
 
 const byDateAsc = (a, b) => (a.date !== b.date ? (a.date < b.date ? -1 : 1) : (a.startedAt || 0) - (b.startedAt || 0));
 
@@ -48,8 +49,11 @@ export async function importAll(data) {
   const kv = tx.objectStore('kv');
   const sync = tx.objectStore(SYNC_STORE);
   const before = await req(logs.getAllKeys());
+  // Fiches personnelles : une sauvegarde d'avant leur import ne doit pas les effacer
+  const fiches = await Promise.all(FICHES_KEYS.map((key) => req(kv.get(key))));
   logs.clear();
   kv.clear();
+  FICHES_KEYS.forEach((key, i) => { if (fiches[i] !== undefined) kv.put(fiches[i], key); });
   const kept = new Set();
   for (const log of data.logs) {
     logs.put({ ...log, updatedAt: now });

@@ -11,6 +11,7 @@ import { buildSteps, isStepDone, setsOf, firstUndone, stepAfterSkip, isLastSetOf
 import { plannedInput } from './prefill.js';
 import { screenHTML } from './cards.js';
 import { wireSteppers, openEdit, openOverview } from './dialogs.js';
+import { openFiche } from '../fiches.js';
 import { nextPreviewHTML, offerRestChange, beginRest, stopRestUI, resumeRestOnLoad } from './rest.js';
 
 export async function renderSession(root, { live, ctx, setCleanup }) {
@@ -271,6 +272,7 @@ export async function renderSession(root, { live, ctx, setCleanup }) {
     else if (a === 'home') navigate('#/');
     else if (a === 'finish') finish(true);
     else if (a === 'overview') openOverview(S);
+    else if (a === 'fiche') openFiche(b.dataset.ex, exOf(b.dataset.ex)?.name);
     else if (a === 'skip') skipExercise();
     else if (a === 'addset') { const st = S.curStep(); if (st) { await S.addSet(st.ex); await S.go(); } }
     else if (a === 'edit') openEdit(S, b.dataset.ex, Number(b.dataset.set));
