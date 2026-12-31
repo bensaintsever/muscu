@@ -1,8 +1,8 @@
 // Synchronisation avec la sauvegarde en ligne : logique pure (fusion, lignes, file d'attente, textes d'état)
 // et moteur qui reçoit le stockage local et le client cloud en paramètres (testable sans navigateur).
 
-// Réglages synchronisés. Le reste du store kv est propre à l'appareil (seeded, migrations, lastExportAt…).
-export const SYNCED_KV = ['program', 'cycleEdits', 'weekTypeOverride', 'soundOn', 'hyroxDate'];
+// Réglages synchronisés. Le reste du store kv est propre à l'appareil (seeded, migrations, lastExportAt, fichesPhotos…).
+export const SYNCED_KV = ['program', 'cycleEdits', 'weekTypeOverride', 'soundOn', 'hyroxDate', 'fichesPerso'];
 const CHUNK = 100;
 
 export const itemId = (kind, key) => `${kind}:${key}`;
